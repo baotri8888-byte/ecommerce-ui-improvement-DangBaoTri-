@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS cơ bản – Đặng Bảo Trí</title>
+  <meta name="description" content="Bài thực hành CSS cơ bản (Lab 04) của Đặng Bảo Trí – học phần Phát triển ứng dụng TMĐT, UEH.">
+
+  <!-- Google Fonts: Cormorant Garamond (tiêu đề) + Jost (nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Menu điều hướng -->
+<nav class="menu" aria-label="Điều hướng trang">
+  <a href="#gioi-thieu">Giới thiệu</a>
+  <a href="#exercise">Exercise</a>
+  <a href="#kien-thuc">Kiến thức</a>
+  <a href="#tu-danh-gia">Tự đánh giá</a>
+</nav>
+
+<!-- 4.1 Thông tin cá nhân -->
+<header class="hero">
+  <div class="hero-text">
+    <p class="course">Phát triển ứng dụng TMĐT, Chương 3: CSS</p>
+    <h1>Đặng Bảo Trí</h1>
+    <dl class="info">
+      <div>
+        <dt>MSSV</dt>
+        <dd>89244020115</dd>
+      </div>
+      <div>
+        <dt>Lớp học phần</dt>
+        <dd><a href="https://lms.ueh.edu.vn/course/view.php?id=43862">26C3INF50902701</a></dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/baotri8888-byte">github.com/baotri8888-byte</a></dd>
+      </div>
+    </dl>
+    <p class="actions">
+      <a class="btn" href="#exercise">Xem các Exercise</a>
+      <a class="btn btn-ghost" href="https://github.com/baotri8888-byte/ecommerce-ui-improvement-DangBaoTri-">Mã nguồn trên GitHub</a>
+    </p>
+  </div>
+  <figure class="portrait">
+    <img src="images/avatar.jpg" alt="Ảnh đại diện của Đặng Bảo Trí" width="400" height="500">
+  </figure>
+</header>
+
+<main>
+
+  <!-- 4.2 Giới thiệu về bài thực hành -->
+  <section id="gioi-thieu">
+    <h2>Giới thiệu</h2>
+    <div class="prose">
+      <p>Mình là Đặng Bảo Trí, 27 tuổi, sinh viên UEH đang học học phần Phát triển ứng dụng thương mại điện tử. Trang này tổng hợp kết quả Lab 04 – Introduction to CSS, nằm trong repository <em>ecommerce-ui-improvement</em> của mình.</p>
+      <p>Mục tiêu của Lab 04 là học cách dùng CSS để định dạng một tài liệu HTML: từ cách khai báo style, các bộ chọn, nguyên tắc cascade, đến box model, nền, font chữ và đoạn văn. HTML cho trang web cấu trúc và nội dung, còn CSS quyết định trang trông như thế nào, sắp xếp ra sao và dễ đọc đến đâu.</p>
+      <p>Với một website bán hàng, điều đó có nghĩa là một giao diện nhất quán, menu và nút bấm rõ ràng, thông tin sản phẩm dễ quét mắt. Đây là những thứ khách hàng cảm nhận ngay trước khi họ quyết định mua.</p>
+    </div>
+  </section>
+
+  <!-- 4.3 Danh sách và liên kết đến các Exercise -->
+  <section id="exercise">
+    <h2>Danh sách Exercise</h2>
+    <p class="lead">13 bài thực hành của Lab 04, chia thành 4 nhóm. Bấm vào từng dòng để mở bài.</p>
+
+    <h3>Nhóm 4.1 – 4.3 <span>Adding Styles, Embedded Style Sheets, External Style Sheets</span></h3>
+    <ul class="list">
+      <li><a href="Lab04/lab04-exercise01.html"><b>4.1</b><span class="t">Adding Styles</span><span class="d">Inline style: đổi màu chữ và màu nền của h1</span></a></li>
+      <li><a href="Lab04/lab04-exercise02.html"><b>4.2</b><span class="t">Embedded Style Sheets</span><span class="d">CSS trong thẻ style, cascade và thứ tự ưu tiên</span></a></li>
+      <li><a href="Lab04/lab04-exercise03.html"><b>4.3</b><span class="t">External Style Sheets</span><span class="d">Tách CSS ra file riêng, liên kết bằng thẻ link</span></a></li>
+    </ul>
+
+    <h3>Nhóm 4.4 – 4.7 <span>CSS Selectors</span></h3>
+    <ul class="list">
+      <li><a href="Lab04/lab04-exercise04.html"><b>4.4</b><span class="t">Element, Class, and ID Selectors</span><span class="d">Bộ chọn phần tử, class và id</span></a></li>
+      <li><a href="Lab04/lab04-exercise05.html"><b>4.5</b><span class="t">Attribute Selectors</span><span class="d">Chọn theo thuộc tính và cách so khớp giá trị</span></a></li>
+      <li><a href="Lab04/lab04-exercise06.html"><b>4.6</b><span class="t">Pseudo Selectors and Lists</span><span class="d">Trạng thái liên kết và menu điều hướng ngang</span></a></li>
+      <li><a href="Lab04/lab04-exercise07.html"><b>4.7</b><span class="t">Contextual Selectors</span><span class="d">Hậu duệ, con trực tiếp, kề sau và cùng cấp</span></a></li>
+    </ul>
+
+    <h3>Nhóm 4.8 – 4.10 <span>CSS Cascade, Box Model, Background Style</span></h3>
+    <ul class="list">
+      <li><a href="Lab04/lab04-exercise08.html"><b>4.8</b><span class="t">CSS Cascade</span><span class="d">Cascade, specificity và thứ tự ưu tiên</span></a></li>
+      <li><a href="Lab04/lab04-exercise09.html"><b>4.9</b><span class="t">Borders, Margins, and Padding</span><span class="d">CSS reset và box model</span></a></li>
+      <li><a href="Lab04/lab04-exercise10.html"><b>4.10</b><span class="t">Background Style</span><span class="d">Màu nền, background-position và sprite</span></a></li>
+    </ul>
+
+    <h3>Nhóm 4.11 – 4.13 <span>CSS Font Sizes, CSS Fonts, CSS Paragraphs</span></h3>
+    <ul class="list">
+      <li><a href="Lab04/lab04-exercise11.html"><b>4.11</b><span class="t">CSS Font Sizes</span><span class="d">Cỡ chữ bằng px, % và rem</span></a></li>
+      <li><a href="Lab04/lab04-exercise12.html"><b>4.12</b><span class="t">CSS Fonts</span><span class="d">Google Fonts: Lobster và Lato</span></a></li>
+      <li><a href="Lab04/lab04-exercise13.html"><b>4.13</b><span class="t">CSS Paragraphs</span><span class="d">Căn lề, thụt dòng, giãn dòng, chữ hoa, đổ bóng</span></a></li>
+    </ul>
+  </section>
+
+  <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
+  <!-- GỢI Ý: đọc lại và sửa từng ý cho đúng cách hiểu của bạn, thêm ví dụ bạn đã làm -->
+  <section id="kien-thuc">
+    <h2>Kiến thức đã học</h2>
+    <dl class="notes">
+      <div>
+        <dt>Ba cách thêm CSS</dt>
+        <dd>Inline style viết thẳng trên thẻ, embedded đặt trong thẻ style, external nằm trong file .css riêng. Mình thấy external là cách gọn nhất vì một file dùng được cho nhiều trang, còn inline có độ ưu tiên cao nhất nên dễ ghi đè mọi thứ (Exercise 4.2).</dd>
+      </div>
+      <div>
+        <dt>Bộ chọn</dt>
+        <dd>Chọn theo thẻ, class, id, thuộc tính, trạng thái như hover, hoặc theo vị trí trong cây HTML như section p hay h3+p. Biết chọn đúng đối tượng giúp mình đổi giao diện mà không cần sửa HTML.</dd>
+      </div>
+      <div>
+        <dt>Cascade và specificity</dt>
+        <dd>Khi nhiều quy tắc cùng áp dụng cho một phần tử, trình duyệt xét độ cụ thể của bộ chọn (id mạnh hơn class, class mạnh hơn thẻ), rồi đến thứ tự xuất hiện. Phần tử còn kế thừa style từ phần tử cha nếu không có quy tắc riêng.</dd>
+      </div>
+      <div>
+        <dt>Box model</dt>
+        <dd>Mỗi phần tử là một hộp gồm nội dung, padding, border và margin. Padding tạo khoảng đệm bên trong, margin tạo khoảng cách bên ngoài, và margin của hai phần tử liền kề có thể gộp lại thay vì cộng dồn.</dd>
+      </div>
+      <div>
+        <dt>Màu nền, ảnh nền và sprite</dt>
+        <dd>Dùng background-color, background-image và background-position để trang trí. Sprite gộp nhiều icon vào một ảnh rồi dịch ảnh nền để lấy đúng icon cần, nên trang chỉ tải một file ảnh.</dd>
+      </div>
+      <div>
+        <dt>Font, cỡ chữ và đoạn văn</dt>
+        <dd>Khai báo danh sách font có font dự phòng, dùng đơn vị rem để cỡ chữ co giãn theo cài đặt của người đọc, và chỉnh căn lề, thụt dòng, giãn dòng để đoạn văn dễ đọc hơn.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 4.5 Tự đánh giá sau khi hoàn thành (khoảng 100–150 từ) -->
+  <!-- GỢI Ý: đây là BẢN NHÁP. Hãy sửa phần "bài khó nhất / hữu ích nhất" cho đúng trải nghiệm thật của bạn -->
+  <section id="tu-danh-gia">
+    <h2>Tự đánh giá</h2>
+    <div class="prose">
+      <p>Qua Lab 04, mình hiểu CSS là cách kiểm soát giao diện có hệ thống: chọn đúng bộ chọn, nắm thứ tự ưu tiên và dùng box model để tính khoảng cách. Exercise 4.8 về cascade và specificity là bài khó nhất với mình, vì phải đoán trước quy tắc nào thắng khi nhiều quy tắc cùng áp dụng. Exercise 4.6 hữu ích nhất, vì menu ngang và trạng thái hover có mặt ở mọi website bán hàng.</p>
+      <p>Mình có thể dùng CSS để làm thẻ sản phẩm, nút mua hàng và khu vực đánh giá với màu sắc, đường viền, khoảng cách nhất quán, giúp khách hàng dễ đọc và dễ bấm hơn. Kỹ năng cần luyện thêm là bố cục bằng flexbox, grid và thiết kế hiển thị tốt trên điện thoại.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Đặng Bảo Trí – MSSV 89244020115 – Lớp 26C3INF50902701</p>
+  <p>
+    <a href="https://github.com/baotri8888-byte/ecommerce-ui-improvement-DangBaoTri-">Repository</a>
+    <a href="https://baotri8888-byte.github.io/ecommerce-ui-improvement-DangBaoTri-/CSS-CoBan/">GitHub Pages</a>
+  </p>
+</footer>
+
+</body>
+</html>
 
