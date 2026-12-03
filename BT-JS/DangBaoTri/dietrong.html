@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anh Hùng Javascript</title>
+<style>
+:root{--ink:#1a0f2e;--ember:#ff7a1a;--gold:#ffd36b;--paper:#f6e9d0;--blood:#e0334c;--jade:#4fe0a0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0618;color:var(--paper);font-family:Georgia,"Palatino Linotype",serif;overflow:hidden}
+#stage{position:relative;width:100%;height:100%;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 100%,#6b1d3a 0,transparent 55%),linear-gradient(#0b0618 0,#2a1250 55%,#7a2a4a 85%,#c9553a 100%)}
+#stage.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-7px)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-3px)}}
+.moon{position:absolute;top:8%;left:12%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7dc,#e8d9a8 60%,#b9a674);box-shadow:0 0 60px 20px #ffe9a844}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#ffe,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent);background-size:200px 170px;opacity:.8;animation:tw 4s infinite alternate}
+@keyframes tw{to{opacity:.35}}
+svg.mount{position:absolute;bottom:18%;width:100%;height:42%}
+.ground{position:absolute;bottom:0;width:100%;height:20%;background:linear-gradient(#2b1428,#0d0510);border-top:3px solid #4a2236}
+.lava{position:absolute;bottom:0;width:100%;height:5px;background:var(--ember);box-shadow:0 0 25px 6px var(--ember);animation:lv 1.5s infinite alternate}
+@keyframes lv{to{opacity:.5}}
+.char{position:absolute;bottom:14%;transition:filter .1s}
+#hero{left:12%;width:min(24vw,230px)}
+#dragon{right:6%;width:min(44vw,480px);bottom:16%}
+.char svg{width:100%;display:block;overflow:visible}
+#hero svg{animation:bob 2.2s ease-in-out infinite}
+#dragon svg{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#wingL,#wingR{transform-origin:200px 150px;animation:flap 1.4s ease-in-out infinite}
+#wingR{animation-delay:.1s}
+@keyframes flap{50%{transform:rotate(-9deg) scaleY(.92)}}
+.flash{filter:brightness(3) saturate(0)}
+.dead{transition:all 1.4s;filter:grayscale(1) brightness(.4);transform:translateY(40px) rotate(8deg);opacity:.5}
+.fx{position:absolute;pointer-events:none;z-index:6}
+.pop{font:900 34px Georgia,serif;text-shadow:0 0 8px #000,2px 2px 0 #000;white-space:nowrap;z-index:9}
+.fb{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd36b 30%,#ff5a1a 65%,transparent 72%);box-shadow:0 0 40px 18px #ff6a1a99}
+.slash{width:170px;height:12px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff,#7fe7ff,transparent);box-shadow:0 0 20px 6px #7fe7ffaa}
+.spark{width:7px;height:7px;border-radius:50%}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:14px 18px;z-index:7}
+.bar{flex:1;max-width:380px}
+.bar b{display:block;font-size:15px;margin-bottom:4px;text-shadow:0 1px 3px #000}
+.track{height:16px;background:#0008;border:2px solid #f6e9d055;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:100%;transition:width .5s;border-radius:7px}
+#hf{background:linear-gradient(90deg,#1fae78,var(--jade))}
+#df{background:linear-gradient(90deg,#a3182f,var(--blood))}
+#panel{position:absolute;left:18px;top:78px;width:min(300px,42vw);z-index:7;background:#150a26cc;border:1px solid #ffd36b55;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;max-height:46%;overflow:auto;backdrop-filter:blur(3px)}
+#panel div{opacity:0;animation:in .5s forwards}
+@keyframes in{to{opacity:1}}
+#log{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);width:min(760px,94vw);z-index:8;text-align:center;font-size:clamp(16px,2.4vw,24px);font-weight:700;min-height:2.6em;text-shadow:0 2px 6px #000}
+#cover{position:absolute;inset:0;z-index:20;background:#0b0618ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
+#cover h1{font-size:clamp(34px,7vw,72px);letter-spacing:.02em;color:var(--gold);text-shadow:0 0 30px #ff7a1a88}
+#cover p{max-width:520px;opacity:.85}
+button{font:700 20px Georgia,serif;padding:14px 38px;background:linear-gradient(var(--gold),var(--ember));color:var(--ink);border:0;border-radius:8px;cursor:pointer;box-shadow:0 6px 0 #8a3c0c}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #8a3c0c}
+button:focus-visible{outline:3px solid #fff}
+#mute{position:absolute;right:14px;bottom:14px;z-index:9;font-size:15px;padding:6px 12px;box-shadow:none}
+@media(prefers-reduced-motion:reduce){#stage.shake,.char svg,#wingL,#wingR{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="stars"></div><div class="moon"></div>
+ <svg class="mount" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0 300V180L120 90 230 170 360 50 520 190 650 100 800 200 900 130 1000 190V300Z" fill="#2a1140"/><path d="M0 300V230L150 150 300 230 480 140 640 240 800 160 1000 240V300Z" fill="#1a0a2b"/></svg>
+ <div class="ground"></div><div class="lava"></div>
+
+ <div id="hud">
+  <div class="bar"><b id="hn">Anh hùng</b><div class="track"><div class="fill" id="hf"></div></div></div>
+  <div class="bar" style="text-align:right"><b>Rồng Già</b><div class="track"><div class="fill" id="df"></div></div></div>
+ </div>
+ <div id="panel"></div>
+
+ <div class="char" id="hero">
+  <svg viewBox="0 0 200 300"><defs><linearGradient id="armor" x1="0" x2="1"><stop offset="0" stop-color="#8fa4c8"/><stop offset=".5" stop-color="#e6eefc"/><stop offset="1" stop-color="#6c7fa6"/></linearGradient></defs>
+   <ellipse cx="100" cy="292" rx="60" ry="8" fill="#0008"/>
+   <path d="M62 90Q30 190 48 280L100 250 70 120Z" fill="#b3182f"/>
+   <rect x="68" y="195" width="26" height="85" rx="8" fill="#51638a"/><rect x="104" y="195" width="26" height="85" rx="8" fill="#51638a"/>
+   <rect x="62" y="270" width="38" height="16" rx="6" fill="#2b3550"/><rect x="104" y="270" width="38" height="16" rx="6" fill="#2b3550"/>
+   <path d="M62 95h76l10 105H52Z" fill="url(#armor)" stroke="#33405f" stroke-width="3"/>
+   <rect x="60" y="180" width="80" height="14" fill="#c49a2f"/><path d="M100 110l10 28-10 28-10-28Z" fill="#ffd36b"/>
+   <circle cx="100" cy="68" r="34" fill="url(#armor)" stroke="#33405f" stroke-width="3"/>
+   <rect x="72" y="62" width="56" height="12" rx="4" fill="#12182a"/><rect x="76" y="65" width="48" height="4" fill="#7fe7ff"/>
+   <path d="M100 34Q96 6 120 0Q112 20 108 36Z" fill="#e0334c"/>
+   <g id="sword" style="transform-origin:150px 150px"><rect x="140" y="148" width="22" height="12" rx="5" fill="#d9b27c"/>
+    <path d="M148 148l8-6 70-110 6 4-60 112Z" fill="#e8f4ff" stroke="#8aa" stroke-width="2"/><rect x="132" y="146" width="36" height="8" rx="3" fill="#c49a2f" transform="rotate(-28 150 150)"/></g>
+   <ellipse cx="46" cy="150" rx="22" ry="30" fill="#2e3f6e" stroke="#ffd36b" stroke-width="3"/><path d="M46 126v48M30 150h32" stroke="#ffd36b" stroke-width="3"/>
+  </svg>
+ </div>
+
+ <div class="char" id="dragon">
+  <svg viewBox="0 0 520 380"><defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#5a0f1c"/></linearGradient></defs>
+   <ellipse cx="270" cy="372" rx="190" ry="10" fill="#0008"/>
+   <g id="wingR"><path d="M300 170L420 20 400 90 470 60 430 130 500 130 380 230Z" fill="#7a1530" stroke="#2c0610" stroke-width="3"/></g>
+   <path d="M420 300Q510 290 500 230 480 270 400 250Z" fill="url(#sc)"/>
+   <ellipse cx="290" cy="250" rx="140" ry="100" fill="url(#sc)" stroke="#2c0610" stroke-width="4"/>
+   <ellipse cx="260" cy="290" rx="80" ry="60" fill="#f1c27a" opacity=".85"/>
+   <path d="M230 330l10 30h-40Zm110 0l10 30h-40Z" fill="#3a0a14"/>
+   <path d="M200 200Q170 110 120 100L150 150Q140 190 170 230Z" fill="url(#sc)" stroke="#2c0610" stroke-width="4"/>
+   <path d="M130 100Q60 90 40 140 60 170 130 165 180 150 160 110Z" fill="url(#sc)" stroke="#2c0610" stroke-width="4"/>
+   <path d="M60 150L120 160 100 175 80 168 62 170Z" fill="#fff"/>
+   <path d="M118 96L130 40 148 100ZM142 98L172 50 168 112Z" fill="#e8d9a8" stroke="#2c0610" stroke-width="2"/>
+   <circle cx="108" cy="122" r="11" fill="#ffd36b"/><ellipse cx="108" cy="122" rx="3.5" ry="9" fill="#150005"/>
+   <path d="M95 105l30 10" stroke="#2c0610" stroke-width="5"/>
+   <circle cx="45" cy="138" r="3" fill="#150005"/>
+   <g id="wingL"><path d="M240 170L120 0 150 80 70 40 130 120 40 120 200 240Z" fill="#9b1d3a" stroke="#2c0610" stroke-width="3" opacity=".95"/></g>
+  </svg>
+ </div>
+
+ <div id="log"></div>
+ <button id="mute" aria-label="Bật tắt âm thanh">🔊</button>
+ <div id="cover">
+  <h1>Anh Hùng Javascript</h1>
+  <p>Một mình bạn đối đầu Rồng Già phun lửa. Bật âm thanh để cảm nhận trận chiến. Nhấn bắt đầu rồi trả lời các câu hỏi hiện ra.</p>
+  <button id="go">Bắt đầu</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+/* ============ ÂM THANH (WebAudio, tự tổng hợp) ============ */
+let ac = null, master = null, muted = false;
+function initAudio(){
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination);
+  const notes = [110,131,165,147,110,131,98,123]; let i = 0;
+  setInterval(() => { if(!muted) tone(notes[i++ % 8], 1.6, "triangle", .06); }, 1500);
+}
+function tone(f, d, type = "sine", v = .2, slide = 0){
+  if(!ac || muted) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, f + slide), t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + d);
+}
+function noise(d, v = .3, f = 1000, type = "bandpass", sweep = 0){
+  if(!ac || muted) return;
+  const n = ac.sampleRate * d, b = ac.createBuffer(1, n, ac.sampleRate), c = b.getChannelData(0);
+  for(let i = 0; i < n; i++) c[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+  s.buffer = b; fl.type = type; fl.frequency.setValueAtTime(f, t);
+  if(sweep) fl.frequency.exponentialRampToValueAtTime(Math.max(50, f + sweep), t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  s.connect(fl); fl.connect(g); g.connect(master); s.start(t);
+}
+const sfx = {
+  slash(){ noise(.25, .5, 1500, "bandpass", 5000); tone(900, .15, "sawtooth", .08, -600); },
+  hit(){ noise(.2, .6, 400, "lowpass"); tone(120, .25, "square", .2, -80); },
+  crit(){ sfx.hit(); tone(1200, .5, "triangle", .2, 800); tone(1800, .4, "sine", .12, 600); },
+  miss(){ noise(.3, .25, 800, "highpass", 3000); },
+  fire(){ noise(.9, .6, 300, "lowpass", 900); tone(70, .9, "sawtooth", .25, 40); },
+  boom(){ noise(.6, .8, 200, "lowpass"); tone(60, .6, "sine", .5, -35); },
+  roar(){ tone(90, 1, "sawtooth", .3, -40); noise(1, .4, 250, "lowpass"); },
+  win(){ [523,659,784,1047].forEach((f,i) => setTimeout(() => tone(f, .5, "triangle", .25), i * 170)); },
+  lose(){ [330,277,233,165].forEach((f,i) => setTimeout(() => tone(f, .7, "sawtooth", .2), i * 280)); },
+  lvl(){ [392,523,659].forEach((f,i) => setTimeout(() => tone(f, .25, "square", .12), i * 110)); }
+};
+document.getElementById("mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "🔇" : "🔊"; };
+
+/* ============ HIỆU ỨNG ============ */
+const $ = id => document.getElementById(id);
+const stage = $("stage"), heroEl = $("hero"), dragEl = $("dragon");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function centerOf(el){ const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2 }; }
+function fx(cls, x, y){ const d = document.createElement("div"); d.className = "fx " + cls;
+  d.style.left = x + "px"; d.style.top = y + "px"; stage.appendChild(d); return d; }
+function pop(target, text, color){
+  const c = centerOf(target), d = fx("pop", c.x - 40, c.y - 70); d.textContent = text; d.style.color = color;
+  d.animate([{transform:"translateY(0) scale(.5)",opacity:0},{transform:"translateY(-30px) scale(1.2)",opacity:1,offset:.3},{transform:"translateY(-110px) scale(1)",opacity:0}], {duration:1300}).onfinish = () => d.remove();
+}
+function sparks(target, colors, n = 22){
+  const c = centerOf(target);
+  for(let i = 0; i < n; i++){
+    const d = fx("spark", c.x, c.y), a = Math.random() * 6.28, r = 50 + Math.random() * 110;
+    d.style.background = colors[i % colors.length]; d.style.boxShadow = "0 0 8px " + colors[i % colors.length];
+    d.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`,opacity:0}], {duration:600 + Math.random()*400}).onfinish = () => d.remove();
+  }
+}
+function hurt(el){ el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 130);
+  stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake"); }
+function bars(){ $("hf").style.width = Math.max(0, health / heroMax * 100) + "%"; $("df").style.width = Math.max(0, dragonHealth / 600 * 100) + "%"; }
+function dodge(el, dir){ el.animate([{transform:"translateX(0)"},{transform:`translateX(${dir}px) rotate(${dir/8}deg)`,offset:.4},{transform:"translateX(0)"}], {duration:500}); }
+async function heroLunge(){
+  const d = dragEl.getBoundingClientRect().left - heroEl.getBoundingClientRect().left - 160;
+  heroEl.animate([{transform:"translateX(0)"},{transform:`translateX(${d}px)`,offset:.5},{transform:"translateX(0)"}], {duration:700, easing:"ease-in-out"});
+  $("sword").animate([{transform:"rotate(0)"},{transform:"rotate(-50deg)",offset:.3},{transform:"rotate(70deg)",offset:.5},{transform:"rotate(0)"}], {duration:700});
+  await sleep(330); sfx.slash();
+  const c = centerOf(dragEl), s = fx("slash", c.x - 110, c.y - 20);
+  s.animate([{transform:"rotate(-40deg) scaleX(.2)",opacity:1},{transform:"rotate(-40deg) scaleX(1.2)",opacity:0}], {duration:350}).onfinish = () => s.remove();
+  await sleep(150);
+}
+async function fireball(){
+  sfx.roar(); dragEl.animate([{transform:"scale(1)"},{transform:"scale(1.07) translateX(-12px)"},{transform:"scale(1)"}], {duration:700});
+  await sleep(350); sfx.fire();
+  const a = centerOf(dragEl), b = centerOf(heroEl), f = fx("fb", a.x - 200, a.y - 10);
+  await f.animate([{transform:"translate(0,0) scale(.5)"},{transform:`translate(${b.x - a.x + 190}px,${b.y - a.y + 20}px) scale(1.5)`}], {duration:550, easing:"ease-in"}).finished;
+  f.remove(); sfx.boom(); sparks(heroEl, ["#ffd36b","#ff7a1a","#e0334c"], 34);
+}
+/* tàn lửa bay nền */
+setInterval(() => { const d = fx("spark", Math.random() * stage.clientWidth, stage.clientHeight - 10);
+  d.style.background = "#ff9a3a"; d.style.opacity = .8;
+  d.animate([{transform:"translateY(0)",opacity:.9},{transform:`translate(${Math.random()*60-30}px,-${150+Math.random()*250}px)`,opacity:0}], {duration:3000}).onfinish = () => d.remove(); }, 260);
+
+/* ============ GIAO DIỆN VĂN BẢN (thay cho document.write) ============ */
+const panel = $("panel");
+function write(html){ const d = document.createElement("div"); d.innerHTML = html; panel.appendChild(d); panel.scrollTop = 1e5; }
+let logTimer;
+function alertFx(msg, color = "#f6e9d0"){ const l = $("log"); l.textContent = msg; l.style.color = color;
+  clearTimeout(logTimer); logTimer = setTimeout(() => l.textContent = "", 2600); }
+
+/* ============ LOGIC GỐC (giữ nguyên công thức) ============ */
+const name = "DangBaoTri";
+const mssv = 89244020115;
+let level = 1, xp = 0, skillPoints = 5;
+let health, heroMax, dragonHealth = 600;
+let strength, agility, intel;
+
+async function main(){
+  write("Tôi tên là " + name + " – MSSV: " + mssv + " sẽ quyết tâm trở thành 1 anh hùng JS");
+  level++;
+  xp = 150 * (level - 1) + 200;
+  skillPoints += xp / 10;
+  write(name + " sẽ là Anh Hùng Javascript");
+  write("Cấp độ hiện tại của bạn là " + level);
+
+  strength = 0.6 * skillPoints + 0.1 * xp;
+  agility = 0.2 * skillPoints + 0.2 * xp;
+  intel = 0.2 * skillPoints + 10 * level;
+
+  write("Chỉ số strength của bạn là " + strength);
+  write("<b style='color:#ffd36b'>LEVEL UP!</b> Chúc mừng bạn lên cấp " + (level + 1) + "! XP +200"); sfx.lvl();
+  xp += 200;
+  level++;
+  await sleep(300);
+
+  const tenNhap = prompt("Nhập tên nhân vật của bạn: ");
+  if(tenNhap && tenNhap.trim().toLowerCase() === name.toLowerCase()){
+    console.log("Chính xác! Bạn có trí nhớ rất tốt"); write("✔ Chính xác! Bạn có trí nhớ rất tốt");
+    intel += 5;
+  } else {
+    console.log("Tệ thật! Tên chính mình mà không nhớ sao?!"); write("✘ Tệ thật! Tên chính mình mà không nhớ sao?!");
+    intel -= 5;
+  }
+  $("hn").textContent = (tenNhap && tenNhap.trim()) || name;
+
+  const luachon = prompt("Bạn muốn chọn phân cấp nào? a: Chiến Binh | b: Sát Thủ | c: ThợSăn");
+  let phancap = "Chưa chọn";
+  switch(luachon ? luachon.trim().toLowerCase() : ""){
+    case "a": phancap = "Chiến Binh"; strength += 15; agility -= 10; intel -= 5; break;
+    case "b": phancap = "Sát Thủ"; strength -= 15; agility += 10; intel += 5; heroEl.style.filter = "hue-rotate(250deg) brightness(.8)"; break;
+    case "c": phancap = "ThợSăn"; strength -= 15; agility += 15; heroEl.style.filter = "hue-rotate(90deg)"; break;
+    default: console.log("Lựa chọn không hợp lệ. Không áp dụng phân cấp."); write("Lựa chọn không hợp lệ. Không áp dụng phân cấp.");
+  }
+
+  write("<b style='color:#ffd36b'>LEVEL UP!</b> Chúc mừng bạn lên cấp " + (level + 1) + "!"); sfx.lvl();
+  level++;
+  xp += 700;
+
+  write("Phân cấp: " + phancap);
+  write("Cấp độ cuối: " + level);
+  write("XP: " + xp);
+  write("Strength: " + strength);
+  write("Agility: " + agility);
+  write("Intel: " + intel);
+
+  level = 5;
+  var health_ = level + 100;
+  health = health_; heroMax = health_;
+  console.log(strength); console.log(agility); console.log(intel);
+
+  var dragonStr = 100, dragonAgi = 15, dragonInt = 80;
+  bars();
+  await sleep(1500);
+  alertFx("Rồng Già thức giấc!", "#ff7a1a"); sfx.roar();
+  await sleep(1800);
+
+  var gameContinue = true;
+  while(gameContinue){
+    // Anh hùng tấn công!
+    var heroHit = Math.random() * 100 > dragonAgi;
+    await heroLunge();
+    if(heroHit){
+      dragonHealth = dragonHealth - strength; sfx.hit(); hurt(dragEl);
+      sparks(dragEl, ["#fff","#7fe7ff","#ffd36b"]); pop(dragEl, "-" + strength, "#ffd36b"); bars();
+      alertFx("TRẢM LONG! Bạn gây sát thương " + strength + " điểm cho Rồng!", "#ffd36b");
+      await sleep(1200);
+      var heroCritical = Math.random() * 100 < intel;
+      if(heroCritical){
+        dragonHealth = dragonHealth - strength * 2; sfx.crit(); hurt(dragEl);
+        sparks(dragEl, ["#fff","#ff4fd8","#7fe7ff"], 40); pop(dragEl, "CHÍ MẠNG -" + strength * 2, "#ff4fd8"); bars();
+        alertFx("CHÍ MẠNG! Bạn gây sát thương chí mạng thêm " + strength * 2 + " điểm cho Rồng!", "#ff4fd8");
+        await sleep(1300);
+      }
+    } else { sfx.miss(); dodge(dragEl, 70); pop(dragEl, "TRƯỢT!", "#9ad"); alertFx("XÍ HỤT! Rồng đã lượn tránh được đòn tấn công của Bạn!", "#9ad"); await sleep(1300); }
+    // Rồng tấn công!
+    var dragonHit = Math.random() * 100 > agility;
+    if(dragonHealth <= 0){
+      gameContinue = false; bars();
+      dragEl.classList.add("dead"); sfx.boom(); sparks(dragEl, ["#ff7a1a","#ffd36b","#fff"], 80);
+      await sleep(600); sfx.win(); alertFx("CHIẾN THẮNG!!! Chúc mừng bạn đã chiến thắng!!!", "#4fe0a0");
+      heroEl.animate([{transform:"translateY(0)"},{transform:"translateY(-40px)"},{transform:"translateY(0)"}], {duration:600, iterations:4});
+    } else {
+      await fireball();
+      if(dragonHit){
+        health = health - dragonStr; hurt(heroEl); pop(heroEl, "-" + dragonStr, "#ff5a5a"); bars();
+        alertFx("HỎA CẦU! Rồng gây sát thương " + dragonStr + " điểm cho Bạn!", "#ff7a1a");
+        await sleep(1200);
+        var dragonCritical = Math.random() * 100 < dragonInt;
+        if(dragonCritical){
+          health = health - dragonStr * 2; sfx.crit(); hurt(heroEl); sparks(heroEl, ["#fff","#e0334c"], 40);
+          pop(heroEl, "CHÍ MẠNG -" + dragonStr * 2, "#e0334c"); bars();
+          alertFx("CHÍ MẠNG! Rồng gây sát thương chí mạng thêm " + dragonStr * 2 + " điểm cho Bạn!", "#e0334c");
+          await sleep(1300);
+        }
+      } else { sfx.miss(); dodge(heroEl, -90); pop(heroEl, "NÉ!", "#9ad"); alertFx("XÍ HỤT! Bạn đã tránh được đòn tấn công từ Rồng!", "#9ad"); await sleep(1300); }
+    }
+    // Kiểm tra xem Anh Hùng có bị nướng?!
+    if(health <= 0){
+      gameContinue = false; bars();
+      heroEl.classList.add("dead"); sfx.lose();
+      alertFx("THẤT BẠI!!! Chúc mừng bạn đã có tên trên menu món tối của Rồng: Hiệp sĩ nướng lá lốt!", "#e0334c");
+    }
+  }
+}
+$("go").onclick = () => { initAudio(); $("cover").remove(); main(); };
+</script>
+</body>
+</html>
