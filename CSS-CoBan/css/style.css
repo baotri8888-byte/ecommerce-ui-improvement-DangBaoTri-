@@ -1,0 +1,275 @@
+/* =====================================================
+   CSS-CoBan – trang chủ
+   Phong cách: tối giản, sang trọng
+   Màu: nền đá nhạt, chữ xanh than, điểm nhấn màu đồng
+   ===================================================== */
+
+:root {
+  --paper: #F5F5F2;
+  --paper-deep: #ECECE7;
+  --ink: #1B2230;
+  --muted: #5E6573;
+  --line: #D8D8D1;
+  --brass: #8F6F3E;
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Nền tảng ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: 4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--brass);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--brass); }
+
+a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 2rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.menu a {
+  flex: none;
+  font-size: .95rem;
+  text-decoration: none;
+  color: var(--muted);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+.menu a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--brass);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.course {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(3.25rem, 9vw, 6.75rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+.info {
+  margin: 0 0 2.25rem;
+  border-top: 1px solid var(--line);
+}
+.info > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.info dt { color: var(--muted); }
+.info dd { margin: 0; overflow-wrap: anywhere; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: .75rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+.btn:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.portrait {
+  margin: 0;
+  background: var(--paper-deep);   /* hiện khi chưa có ảnh */
+  outline: 1px solid var(--brass);
+  outline-offset: 12px;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- Các phần nội dung ---------- */
+main section {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+
+main h2 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  margin-bottom: 1.75rem;
+}
+
+.prose { max-width: 40rem; }
+.prose p { margin: 0 0 1.1rem; }
+.prose p:last-child { margin-bottom: 0; }
+
+.lead {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+/* ---------- Danh sách Exercise ---------- */
+#exercise h3 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 .75rem;
+}
+#exercise h3 span {
+  display: block;
+  margin-top: .3rem;
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.list li { border-bottom: 1px solid var(--line); }
+
+.list a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.2fr) minmax(0, 1.6fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem .5rem;
+  text-decoration: none;
+}
+.list a:hover { background: var(--paper-deep); }
+.list b {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--brass);
+}
+.list .t { font-weight: 500; }
+.list a:hover .t { color: var(--brass); }
+.list .d { color: var(--muted); font-size: .95rem; }
+
+/* ---------- Kiến thức ---------- */
+.notes { margin: 0; border-top: 1px solid var(--line); }
+.notes > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.notes dt {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.notes dd { margin: 0; max-width: 42rem; }
+
+/* ---------- Chân trang ---------- */
+footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .95rem;
+}
+footer p { margin: 0 0 .5rem; }
+footer a { color: var(--muted); margin-right: 1.25rem; }
+footer a:hover { color: var(--brass); }
+
+/* ---------- Màn hình hẹp (điện thoại, máy tính bảng) ---------- */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait {
+    order: -1;
+    max-width: 15rem;
+    margin: 0 0 1.5rem .75rem;
+    outline-offset: 10px;
+  }
+  .info > div { grid-template-columns: 7rem 1fr; }
+
+  .list a {
+    grid-template-columns: 3rem 1fr;
+    grid-template-areas:
+      "n t"
+      ".  d";
+    row-gap: .1rem;
+  }
+  .list b  { grid-area: n; }
+  .list .t { grid-area: t; }
+  .list .d { grid-area: d; }
+
+  .notes > div { grid-template-columns: 1fr; gap: .4rem; }
+}
