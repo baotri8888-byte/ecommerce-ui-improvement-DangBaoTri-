@@ -3,21 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lab 10 - JavaScript 3: jQuery</title>
+  <title>Lab 10 – JavaScript 3: jQuery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+  /* Giao diện trang Lab: dùng biến màu của ../css/style.css, có giá trị dự phòng nếu thiếu */
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg,#f6f8fc);color:var(--text,#1c2333);line-height:1.6}
+  .lp-wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .lp-top{background:var(--card,#fff);border-bottom:1px solid var(--line,#e1e6ef);position:sticky;top:0;z-index:5}
+  .lp-top .lp-wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+  .lp-top a{color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600}
+  .lp-hero{padding:36px 0 12px}
+  .lp-num{color:var(--accent,#e8742a);font-weight:700;letter-spacing:.08em;font-size:.85rem}
+  .lp-hero h1{margin:4px 0 8px;font-size:1.9rem}
+  .lp-hero p{margin:0 0 12px;color:var(--muted,#5b6578)}
+  .lp-chips span{display:inline-block;background:var(--chip,#e6f4f1);color:var(--primary,#0b6e5f);border-radius:999px;padding:2px 12px;font-size:.82rem;margin:2px 6px 2px 0}
+  .lp-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+  .lp-list li{background:var(--card,#fff);border:1px solid var(--line,#e1e6ef);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow,0 4px 16px rgba(20,40,80,.06));transition:transform .15s}
+  .lp-list li:hover{transform:translateY(-2px)}
+  .lp-badge{flex:none;min-width:54px;text-align:center;background:var(--primary,#0b6e5f);color:#fff;border-radius:10px;padding:6px 8px;font-weight:700}
+  .lp-body{flex:1}
+  .lp-body b{display:block}
+  .lp-body span{color:var(--muted,#5b6578);font-size:.9rem}
+  .lp-open{flex:none;padding:7px 16px;border-radius:999px;border:1.5px solid var(--primary,#0b6e5f);color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600;font-size:.9rem}
+  .lp-open:hover{background:var(--primary,#0b6e5f);color:#fff}
+  .lp-nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 32px;flex-wrap:wrap}
+  .lp-nav a{color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600}
+  .lp-foot{text-align:center;color:var(--muted,#5b6578);padding:24px 0;border-top:1px solid var(--line,#e1e6ef)}
+  :root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--text:#e8ecf5;--muted:#9aa5bd;--primary:#3cc7b0;--accent:#ff9a5c;--line:#26304a;--chip:#1d2c33}
+  :root[data-theme="dark"] .lp-badge{color:#0f1420}
+  @media (max-width:600px){.lp-list li{flex-wrap:wrap}.lp-open{width:100%;text-align:center}}
+</style>
 </head>
 <body>
-  <h1>Lab 10 - JavaScript 3: jQuery</h1>
-  <p><a href="../index.html">← Về trang chủ JavaScript-Labs</a></p>
-  <ul>
-    <li>10.1 - 10.2 - Set up jQuery &amp; Basic Selectors: <a href="lab10-walkthrough01.html">walkthrough01</a></li>
-    <li>10.3 - Advanced Selectors: <a href="lab10-walkthrough03.html">walkthrough03</a></li>
-    <li>10.4 - jQuery Listeners: <a href="lab10-walkthrough04.html">walkthrough04</a></li>
-    <li>10.5 - Inserting DOM Elements: <a href="lab10-walkthrough05.html">walkthrough05</a></li>
-    <li>10.6 - Simple Animation: <a href="lab10-walkthrough06.html">walkthrough06</a></li>
-    <li>10.7 - More Animation: <a href="lab10-walkthrough07.html">walkthrough07</a></li>
-    <li>10.8 - Complex Animations: <a href="lab10-walkthrough08.html">walkthrough08</a></li>
-    <li>10.9 - GET Requests: <a href="lab10-walkthrough09.html">walkthrough09</a></li>
-    <li>10.10 - jqXHR Handling: <a href="lab10-walkthrough10.html">walkthrough10</a></li>
+<div class="lp-top"><div class="lp-wrap">
+  <a href="../index.html">← Trang chủ JavaScript Labs</a>
+  <span>Đặng Bảo Trí · 89244020115</span>
+</div></div>
+
+<main class="lp-wrap">
+  <header class="lp-hero">
+    <div class="lp-num">LAB 10</div>
+    <h1>JavaScript 3: jQuery</h1>
+    <p>Dùng jQuery để chọn phần tử, xử lý sự kiện, thao tác DOM, tạo hiệu ứng và gửi GET request với jqXHR.</p>
+    <div class="lp-chips"><span>10 Exercise</span><span>jQuery</span><span>Animation</span><span>AJAX</span></div>
+  </header>
+
+  <ul class="lp-list">
+    <li>
+      <div class="lp-badge">10.1</div>
+      <div class="lp-body"><b>Set Up jQuery</b><span>Nạp jQuery từ CDN kèm file dự phòng.</span></div>
+      <a class="lp-open" href="lab10-walkthrough01.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.2</div>
+      <div class="lp-body"><b>Basic Selectors</b><span>$('#id'), val, html, attr, css, addClass.</span></div>
+      <a class="lp-open" href="lab10-walkthrough01.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.3</div>
+      <div class="lp-body"><b>Advanced Selectors</b><span>:password, :nth-child, :contains.</span></div>
+      <a class="lp-open" href="lab10-walkthrough03.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.4</div>
+      <div class="lp-body"><b>jQuery Listeners</b><span>click, on, off, mousemove, mouseleave.</span></div>
+      <a class="lp-open" href="lab10-walkthrough04.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.5</div>
+      <div class="lp-body"><b>Inserting DOM Elements</b><span>after, before, append, prepend.</span></div>
+      <a class="lp-open" href="lab10-walkthrough05.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.6</div>
+      <div class="lp-body"><b>Simple jQuery Animation</b><span>fadeIn/Out, slideUp/Down, toggle.</span></div>
+      <a class="lp-open" href="lab10-walkthrough06.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.7</div>
+      <div class="lp-body"><b>More jQuery Animation</b><span>Popup xem trước ảnh khi rê chuột.</span></div>
+      <a class="lp-open" href="lab10-walkthrough07.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.8</div>
+      <div class="lp-body"><b>Complex Animations</b><span>animate() nhiều bước liên tiếp.</span></div>
+      <a class="lp-open" href="lab10-walkthrough08.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.9</div>
+      <div class="lp-body"><b>GET Requests</b><span>$.get lấy danh sách thành phố, $.each.</span></div>
+      <a class="lp-open" href="lab10-walkthrough09.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.10</div>
+      <div class="lp-body"><b>jqXHR Handling</b><span>done, fail, always và biểu tượng loading.</span></div>
+      <a class="lp-open" href="lab10-walkthrough10.html">Mở bài →</a>
+    </li>
   </ul>
+
+  <nav class="lp-nav"><a href="../Lab09/">← Lab 09</a><a href="../index.html">Trang chủ</a><span></span></nav>
+</main>
+
+<footer class="lp-foot">Phát triển ứng dụng TMĐT · Chương 4: JavaScript</footer>
+
+<script>
+  /* dùng lại chế độ sáng/tối đã chọn ở trang chủ */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
 </body>
 </html>

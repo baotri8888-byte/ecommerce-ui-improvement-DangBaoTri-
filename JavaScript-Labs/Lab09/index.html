@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 09 – JavaScript 2: DOM and Events</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+  /* Giao diện trang Lab: dùng biến màu của ../css/style.css, có giá trị dự phòng nếu thiếu */
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg,#f6f8fc);color:var(--text,#1c2333);line-height:1.6}
+  .lp-wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .lp-top{background:var(--card,#fff);border-bottom:1px solid var(--line,#e1e6ef);position:sticky;top:0;z-index:5}
+  .lp-top .lp-wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+  .lp-top a{color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600}
+  .lp-hero{padding:36px 0 12px}
+  .lp-num{color:var(--accent,#e8742a);font-weight:700;letter-spacing:.08em;font-size:.85rem}
+  .lp-hero h1{margin:4px 0 8px;font-size:1.9rem}
+  .lp-hero p{margin:0 0 12px;color:var(--muted,#5b6578)}
+  .lp-chips span{display:inline-block;background:var(--chip,#e6f4f1);color:var(--primary,#0b6e5f);border-radius:999px;padding:2px 12px;font-size:.82rem;margin:2px 6px 2px 0}
+  .lp-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+  .lp-list li{background:var(--card,#fff);border:1px solid var(--line,#e1e6ef);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow,0 4px 16px rgba(20,40,80,.06));transition:transform .15s}
+  .lp-list li:hover{transform:translateY(-2px)}
+  .lp-badge{flex:none;min-width:54px;text-align:center;background:var(--primary,#0b6e5f);color:#fff;border-radius:10px;padding:6px 8px;font-weight:700}
+  .lp-body{flex:1}
+  .lp-body b{display:block}
+  .lp-body span{color:var(--muted,#5b6578);font-size:.9rem}
+  .lp-open{flex:none;padding:7px 16px;border-radius:999px;border:1.5px solid var(--primary,#0b6e5f);color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600;font-size:.9rem}
+  .lp-open:hover{background:var(--primary,#0b6e5f);color:#fff}
+  .lp-nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 32px;flex-wrap:wrap}
+  .lp-nav a{color:var(--primary,#0b6e5f);text-decoration:none;font-weight:600}
+  .lp-foot{text-align:center;color:var(--muted,#5b6578);padding:24px 0;border-top:1px solid var(--line,#e1e6ef)}
+  :root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--text:#e8ecf5;--muted:#9aa5bd;--primary:#3cc7b0;--accent:#ff9a5c;--line:#26304a;--chip:#1d2c33}
+  :root[data-theme="dark"] .lp-badge{color:#0f1420}
+  @media (max-width:600px){.lp-list li{flex-wrap:wrap}.lp-open{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="lp-top"><div class="lp-wrap">
+  <a href="../index.html">← Trang chủ JavaScript Labs</a>
+  <span>Đặng Bảo Trí · 89244020115</span>
+</div></div>
+
+<main class="lp-wrap">
+  <header class="lp-hero">
+    <div class="lp-num">LAB 09</div>
+    <h1>JavaScript 2: DOM and Events</h1>
+    <p>Truy xuất và thay đổi phần tử HTML bằng DOM, tạo/xóa phần tử, xử lý sự kiện, làm việc với Form và kiểm tra dữ liệu.</p>
+    <div class="lp-chips"><span>8 Exercise</span><span>DOM</span><span>Events</span><span>Form</span></div>
+  </header>
+
+  <ul class="lp-list">
+    <li>
+      <div class="lp-badge">9.1</div>
+      <div class="lp-body"><b>Basic DOM Selection</b><span>getElementById, querySelector, innerHTML, style…</span></div>
+      <a class="lp-open" href="lab09-walkthrough01.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.2</div>
+      <div class="lp-body"><b>DOM Family Relations</b><span>firstChild, nextSibling, parentNode, childNodes.</span></div>
+      <a class="lp-open" href="lab09-walkthrough02.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.3</div>
+      <div class="lp-body"><b>Modifying the DOM</b><span>createElement, appendChild, removeChild.</span></div>
+      <a class="lp-open" href="lab09-walkthrough03.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.4</div>
+      <div class="lp-body"><b>Simple Event Handling</b><span>click, mouseover, mouseout, ẩn/hiện nội dung.</span></div>
+      <a class="lp-open" href="lab09-walkthrough04.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.5</div>
+      <div class="lp-body"><b>Responding to Load Events</b><span>Chạy code sau khi DOM tải xong bằng sự kiện load.</span></div>
+      <a class="lp-open" href="lab09-walkthrough05.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.6</div>
+      <div class="lp-body"><b>Debugging Events</b><span>Breakpoint, theo dõi e và e.target (cùng trang 9.5).</span></div>
+      <a class="lp-open" href="lab09-walkthrough05.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.7</div>
+      <div class="lp-body"><b>Working with Forms</b><span>Đổi màu ô nhập liệu khi focus và blur.</span></div>
+      <a class="lp-open" href="lab09-walkthrough07.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">9.8</div>
+      <div class="lp-body"><b>Form Validation</b><span>Kiểm tra ô trống, preventDefault, hiển thị lỗi.</span></div>
+      <a class="lp-open" href="lab09-walkthrough08.html">Mở bài →</a>
+    </li>
+  </ul>
+
+  <nav class="lp-nav"><a href="../Lab08/">← Lab 08</a><a href="../index.html">Trang chủ</a><a href="../Lab10/">Lab 10 →</a></nav>
+</main>
+
+<footer class="lp-foot">Phát triển ứng dụng TMĐT · Chương 4: JavaScript</footer>
+
+<script>
+  /* dùng lại chế độ sáng/tối đã chọn ở trang chủ */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+</body>
+</html>
