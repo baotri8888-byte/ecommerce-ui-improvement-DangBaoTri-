@@ -1,20 +1,19 @@
-// define constructor function for Country objects
-function Country(name, iso, capital, population) {
-    this.name = name;
-    this.iso = iso;
-    this.capital = capital;
-    this.population = population;
+function order(product, price, quantity) {
+    this.product = product;
+    this.price = price;
+    this.quantity = quantity;
+    this.total = function() { return this.price * this.quantity; };
+
+    this.output = function() {
+        document.write("<p>Product=" + this.product);
+        document.write("<br>Price=" + this.price);
+        document.write("<br>Quantity=" + this.quantity);
+        document.write("<br>Total=" + this.total());
+    };
 }
 
-// create an array of country objects
-var countries = [
-    new Country("Bahamas", "BS", "Nassau", 301790),
-    new Country("Canada", "CA", "Ottawa", 33679000),
-    new Country("Germany", "DE", "Berlin", 81802257),
-];
+var example1 = new order("Self Portrait in a Straw Hat", 15, 2);
+var example2 = new order("Untitled #23", 10, 4);
 
-// you can also push each new country object onto the end of the array
-countries.push(new Country("Spain", "ES", "Madrid", 46505963));
-countries.push(new Country("United Kingdom", "GB", "London", 62348447));
-
-/* your code goes here */
+example1.output();
+example2.output();
