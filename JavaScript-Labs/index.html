@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lab 09 - JavaScript 2: DOM and Events</title>
+  <title>Lab 10 – JavaScript 3: jQuery</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
   /* Giao diện trang Lab: dùng biến màu của ../css/style.css, có giá trị dự phòng nếu thiếu */
@@ -42,56 +42,66 @@
 
 <main class="lp-wrap">
   <header class="lp-hero">
-    <div class="lp-num">LAB 09</div>
-    <h1>JavaScript 2: DOM and Events</h1>
-    <p>Truy xuất và thay đổi phần tử HTML bằng DOM, tạo/xóa phần tử, xử lý sự kiện, làm việc với Form và kiểm tra dữ liệu.</p>
-    <div class="lp-chips"><span>8 Exercise</span><span>DOM</span><span>Events</span><span>Form</span></div>
+    <div class="lp-num">LAB 10</div>
+    <h1>JavaScript 3: jQuery</h1>
+    <p>Dùng jQuery để chọn phần tử, xử lý sự kiện, thao tác DOM, tạo hiệu ứng và gửi GET request với jqXHR.</p>
+    <div class="lp-chips"><span>10 Exercise</span><span>jQuery</span><span>Animation</span><span>AJAX</span></div>
   </header>
 
   <ul class="lp-list">
     <li>
-      <div class="lp-badge">9.1</div>
-      <div class="lp-body"><b>Basic DOM Selection</b><span>getElementById, querySelector, innerHTML, style…</span></div>
-      <a class="lp-open" href="lab09-walkthrough01.html">Mở bài →</a>
+      <div class="lp-badge">10.1</div>
+      <div class="lp-body"><b>Set Up jQuery</b><span>Nạp jQuery từ CDN kèm file dự phòng.</span></div>
+      <a class="lp-open" href="lab10-walkthrough01.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.2</div>
-      <div class="lp-body"><b>DOM Family Relations</b><span>firstChild, nextSibling, parentNode, childNodes.</span></div>
-      <a class="lp-open" href="lab09-walkthrough02.html">Mở bài →</a>
+      <div class="lp-badge">10.2</div>
+      <div class="lp-body"><b>Basic Selectors</b><span>$('#id'), val, html, attr, css, addClass.</span></div>
+      <a class="lp-open" href="lab10-walkthrough01.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.3</div>
-      <div class="lp-body"><b>Modifying the DOM</b><span>createElement, appendChild, removeChild.</span></div>
-      <a class="lp-open" href="lab09-walkthrough03.html">Mở bài →</a>
+      <div class="lp-badge">10.3</div>
+      <div class="lp-body"><b>Advanced Selectors</b><span>:password, :nth-child, :contains.</span></div>
+      <a class="lp-open" href="lab10-walkthrough03.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.4</div>
-      <div class="lp-body"><b>Simple Event Handling</b><span>click, mouseover, mouseout, ẩn/hiện nội dung.</span></div>
-      <a class="lp-open" href="lab09-walkthrough04.html">Mở bài →</a>
+      <div class="lp-badge">10.4</div>
+      <div class="lp-body"><b>jQuery Listeners</b><span>click, on, off, mousemove, mouseleave.</span></div>
+      <a class="lp-open" href="lab10-walkthrough04.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.5</div>
-      <div class="lp-body"><b>Responding to Load Events</b><span>Chạy code sau khi DOM tải xong bằng sự kiện load.</span></div>
-      <a class="lp-open" href="lab09-walkthrough05.html">Mở bài →</a>
+      <div class="lp-badge">10.5</div>
+      <div class="lp-body"><b>Inserting DOM Elements</b><span>after, before, append, prepend.</span></div>
+      <a class="lp-open" href="lab10-walkthrough05.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.6</div>
-      <div class="lp-body"><b>Debugging Events</b><span>Breakpoint, theo dõi e và e.target (cùng trang 9.5).</span></div>
-      <a class="lp-open" href="lab09-walkthrough05.html">Mở bài →</a>
+      <div class="lp-badge">10.6</div>
+      <div class="lp-body"><b>Simple jQuery Animation</b><span>fadeIn/Out, slideUp/Down, toggle.</span></div>
+      <a class="lp-open" href="lab10-walkthrough06.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.7</div>
-      <div class="lp-body"><b>Working with Forms</b><span>Đổi màu ô nhập liệu khi focus và blur.</span></div>
-      <a class="lp-open" href="lab09-walkthrough07.html">Mở bài →</a>
+      <div class="lp-badge">10.7</div>
+      <div class="lp-body"><b>More jQuery Animation</b><span>Popup xem trước ảnh khi rê chuột.</span></div>
+      <a class="lp-open" href="lab10-walkthrough07.html">Mở bài →</a>
     </li>
     <li>
-      <div class="lp-badge">9.8</div>
-      <div class="lp-body"><b>Form Validation</b><span>Kiểm tra ô trống, preventDefault, hiển thị lỗi.</span></div>
-      <a class="lp-open" href="lab09-walkthrough08.html">Mở bài →</a>
+      <div class="lp-badge">10.8</div>
+      <div class="lp-body"><b>Complex Animations</b><span>animate() nhiều bước liên tiếp.</span></div>
+      <a class="lp-open" href="lab10-walkthrough08.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.9</div>
+      <div class="lp-body"><b>GET Requests</b><span>$.get lấy danh sách thành phố, $.each.</span></div>
+      <a class="lp-open" href="lab10-walkthrough09.html">Mở bài →</a>
+    </li>
+    <li>
+      <div class="lp-badge">10.10</div>
+      <div class="lp-body"><b>jqXHR Handling</b><span>done, fail, always và biểu tượng loading.</span></div>
+      <a class="lp-open" href="lab10-walkthrough10.html">Mở bài →</a>
     </li>
   </ul>
 
-  <nav class="lp-nav"><a href="../Lab08/">← Lab 08</a><a href="../index.html">Trang chủ</a><a href="../Lab10/">Lab 10 →</a></nav>
+  <nav class="lp-nav"><a href="../Lab09/">← Lab 09</a><a href="../index.html">Trang chủ</a><span></span></nav>
 </main>
 
 <footer class="lp-foot">Phát triển ứng dụng TMĐT · Chương 4: JavaScript</footer>
