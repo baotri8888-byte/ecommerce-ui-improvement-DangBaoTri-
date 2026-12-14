@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trạng thái đơn hàng - SneakerShop</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+              data-target="#main-nav" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"><b>SneakerShop</b></a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="nav navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="active"><a href="status.html">Đơn hàng</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+             aria-haspopup="true" aria-expanded="false">Thương hiệu <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Nike</a></li>
+            <li><a href="#">Adidas</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="#">Converse</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <form class="navbar-form navbar-left hidden-xs">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Tìm giày...">
+        </div>
+        <button type="submit" class="btn btn-default">Tìm</button>
+      </form>
+
+      <form class="visible-xs-inline-block" style="margin-top:10px">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Tìm giày...">
+        </div>
+      </form>
+
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <a href="#">
+            <span class="badge pull-right">4</span>
+            <i class="glyphicon glyphicon-shopping-cart"></i>
+          </a>
+        </li>
+        <li><a href="#"><i class="glyphicon glyphicon-user"></i></a></li>
+        <li><a href="#" data-toggle="modal" data-target="#myModal">Sign in</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row">
+
+    <!-- MENU QUẢN LÝ -->
+    <div class="col-sm-4 col-md-3">
+      <h3>Quản lý đơn hàng</h3>
+      <div class="list-group">
+        <a href="status.html" class="list-group-item active">Tất cả đơn hàng</a>
+        <a href="#" class="list-group-item">Quản lý phản hồi</a>
+        <a href="#" class="list-group-item">Mã giảm giá của tôi</a>
+        <a href="#" class="list-group-item">Địa chỉ giao hàng</a>
+      </div>
+    </div>
+
+    <!-- DANH SÁCH ĐƠN -->
+    <div class="col-sm-8 col-md-9">
+      <h3>Trạng thái đơn hàng</h3>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">Nike Air Zoom</a></div>
+          <div class="col-sm-1 col-xs-3">1</div>
+          <div class="col-sm-2 col-xs-3">1.800.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-default">Track</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">1 Message</a></div>
+        </div>
+      </div>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">Adidas Ultraboost</a></div>
+          <div class="col-sm-1 col-xs-3">1</div>
+          <div class="col-sm-2 col-xs-3">2.400.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-success">Completed</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">1 Message</a></div>
+        </div>
+      </div>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">Converse Chuck 70</a></div>
+          <div class="col-sm-1 col-xs-3">2</div>
+          <div class="col-sm-2 col-xs-3">3.200.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-danger">Cancelled</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">0 Messages</a></div>
+        </div>
+      </div>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">Puma RS-X</a></div>
+          <div class="col-sm-1 col-xs-3">1</div>
+          <div class="col-sm-2 col-xs-3">2.100.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-default">Track</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">1 Message</a></div>
+        </div>
+      </div>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">Vans Old Skool</a></div>
+          <div class="col-sm-1 col-xs-3">1</div>
+          <div class="col-sm-2 col-xs-3">1.500.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-success">Completed</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">1 Message</a></div>
+        </div>
+      </div>
+
+      <div class="thumbnail order-row">
+        <div class="row">
+          <div class="col-sm-1 col-xs-3"><img class="img-responsive" src="https://placehold.co/750x600.png?text=SP" alt=""></div>
+          <div class="col-sm-4 col-xs-9"><a href="detail.html">New Balance 574</a></div>
+          <div class="col-sm-1 col-xs-3">1</div>
+          <div class="col-sm-2 col-xs-3">2.900.000đ</div>
+          <div class="col-sm-2 col-xs-3"><button class="btn btn-sm btn-default">Track</button></div>
+          <div class="col-sm-2 col-xs-3"><a href="#">1 Message</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SIGN IN -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Đăng nhập</h4>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="form-control" placeholder="Email" style="margin-bottom:10px">
+        <input type="password" class="form-control" placeholder="Mật khẩu">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* ===== Khung sản phẩm ===== */
+.thumbnail { position: relative; }
+
+/* Nhãn giảm giá: góc trên TRÁI */
+.badge-discount {
+  position: absolute; top: 0; left: 10px; z-index: 2;
+  background: #e53935; color: #fff; font-weight: bold;
+  padding: 6px 10px; border-radius: 0 0 4px 4px;
+}
+
+/* Nhãn New / Best seller: góc trên PHẢI */
+.badge-label {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  background: #d9534f; color: #fff; padding: 4px 12px;
+}
+
+/* Nút dấu + đè lên mép dưới ảnh */
+.add-to-cart { text-align: center; margin-top: -16px; position: relative; font-size: 28px; }
+.add-to-cart a { background: #fff; border-radius: 50%; text-decoration: none; }
+
+/* ===== Sao + progress ===== */
+.ratings { overflow: hidden; }
+.ratings .rating-container { display: inline-block; }
+.rating-container .rating-stars { color: #f0ad4e; }
+.progress { margin-bottom: 0; height: 18px; }
+.progress-bar { font-size: 11px; line-height: 18px; }
+
+/* ===== Trang chi tiết (xZoom) ===== */
+.xzoom-container { position: relative; }
+.xzoom-thumbs { margin-top: 10px; }
+.xzoom-thumbs .col-xs-3 { padding-left: 5px; padding-right: 5px; }
+.xzoom-gallery { cursor: pointer; }
+.review-box { padding: 15px; }
+
+/* ===== Trang đơn hàng ===== */
+.order-row { padding: 8px 10px; margin-bottom: 10px; }
+.order-row .row > div { line-height: 30px; }
+.order-row img { max-height: 30px; }
