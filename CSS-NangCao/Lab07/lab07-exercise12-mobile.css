@@ -22,7 +22,7 @@ header {
 }
 
 main {
-   width: 90%;
+   width: 100%;
    margin-left: auto;
    margin-right: auto;
 }
@@ -31,13 +31,13 @@ nav {
   color: white;
   background-color: #A9A9A9;
   padding: 0.5em;  
-  width: 10em;
-  float: left; 
+  width:	100%;
+	/*	be	sure	to	delete	the	float	as	well	*/ 
 }
 
 div#main {
     padding: 0.5em;
-    margin-left: 12em;
+    margin-left:	0;
 }
 
 footer {
@@ -53,3 +53,6 @@ footer {
    padding: 5px;
 }   
 
+figure	img	{
+			max-width:	100%;
+}
