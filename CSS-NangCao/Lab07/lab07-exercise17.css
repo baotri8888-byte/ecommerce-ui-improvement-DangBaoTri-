@@ -67,7 +67,7 @@ invert	{
 		-webkit-filter:	sepia(100%);
 }
 .huerotate	{
-		hue-rotate(90deg);
+		filter:	hue-rotate(90deg);
 		-webkit-filter:	hue-rotate(90deg);
 }
 .filter-opacity	{
