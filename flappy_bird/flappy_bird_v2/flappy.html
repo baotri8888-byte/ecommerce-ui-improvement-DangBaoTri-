@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flappy Bird - Bản nâng cao</title>
+  <style>
+    body { margin:0; background:#1d2733; color:#fff; font-family:Arial,sans-serif;
+           display:flex; flex-direction:column; align-items:center; }
+    canvas { background:#70c5ce; margin-top:15px; border:3px solid #fff; max-width:100%; }
+    p { margin:6px 12px; text-align:center; }
+    kbd { background:#fff; color:#222; border-radius:3px; padding:1px 6px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <p><kbd>↓</kbd> bay lên &nbsp;|&nbsp; <kbd>P</kbd> tạm dừng &nbsp;|&nbsp; <kbd>M</kbd> bật/tắt âm thanh &nbsp;|&nbsp; <kbd>Enter</kbd> chơi lại</p>
+  <canvas id="game" width="400" height="600"></canvas>
+
+<script>
+// ============ CẤU HÌNH ============
+var BIRD_SRC = "img/bird.png";     // ảnh chim của bạn
+var PIPE_SRC = "img/pipe.png";     // ảnh ống khói của bạn
+
+// Level -> interval (ms mỗi khung hình), theo đúng đề
+var LEVEL_INTERVAL = { 1: 40, 2: 30, 3: 25, 4: 20 };
+var WIN_SCORE = 50;
+
+// ----- CẢI TIẾN 1: chỉnh độ khó (giá trị cũ ghi bên phải) -----
+var GRAVITY   = 0.4;    // cũ 0.5  -> chim rơi chậm hơn
+var JUMP      = -6;     // cũ -6.5 -> nhảy vừa phải, dễ kiểm soát
+var MAX_FALL  = 8;      // MỚI: giới hạn tốc độ rơi, tránh rơi "như đá"
+var SPEED     = 2.5;    // cũ 3    -> ống di chuyển chậm hơn
+var GAP       = 180;    // cũ 160  -> khe hở rộng hơn
+var SPAWN_EVERY = 85;   // cũ 70   -> ống thưa hơn, có thời gian chỉnh hướng
+var PIPE_W = 60, BIRD_SIZE = 30;
+
+// ----- CẢI TIẾN 2: hộp va chạm khoan dung -----
+var HIT_PAD = 4;        // thu nhỏ mỗi cạnh của chim 4px khi tính va chạm
+
+// ============ KHỞI TẠO ============
+var canvas = document.getElementById("game");
+var ctx = canvas.getContext("2d");
+var W = canvas.width, H = canvas.height;
+
+var birdImg = new Image(); birdImg.src = BIRD_SRC;
+var pipeImg = new Image(); pipeImg.src = PIPE_SRC;
+function ok(img) { return img.complete && img.naturalWidth > 0; }
+
+var bird, pipes, score, level, frame, timer, state;
+// state: "ready" | "play" | "pause" | "over" | "win"
+
+// ----- CẢI TIẾN 4a: điểm cao nhất (localStorage) -----
+var best = 0;
+try { best = parseInt(localStorage.getItem("flappyBest"), 10) || 0; } catch (e) {}
+function saveBest() {
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("flappyBest", best); } catch (e) {}
+  }
+}
+
+// ----- CẢI TIẾN 4b: âm thanh (tạo bằng Web Audio, không cần file) -----
+var audioCtx = null, muted = false;
+function beep(freq, dur, type, vol) {
+  if (muted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "square";
+    o.frequency.value = freq;
+    g.gain.value = vol || 0.05;
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+var sFlap  = function () { beep(520, 0.08, "square"); };
+var sScore = function () { beep(880, 0.12, "sine", 0.08); };
+var sLevel = function () { beep(660, 0.1, "sine", 0.08); setTimeout(function () { beep(990, 0.18, "sine", 0.08); }, 110); };
+var sHit   = function () { beep(140, 0.35, "sawtooth", 0.08); };
+var sWin   = function () { [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { beep(f, 0.2, "triangle", 0.08); }, i * 140); }); };
+
+// ============ VÒNG ĐỜI GAME ============
+function resetGame() {
+  clearInterval(timer);
+  bird = { x: 70, y: H / 2, vy: 0 };
+  pipes = [];
+  score = 0; level = 1; frame = 0;
+  state = "ready";          // chờ người chơi bấm ↓ để bắt đầu (không chết ngay khi vừa mở)
+  draw();
+}
+
+function startLoop() {
+  clearInterval(timer);
+  timer = setInterval(tick, LEVEL_INTERVAL[level]);
+}
+
+function pauseGame() {
+  if (state === "play") { state = "pause"; clearInterval(timer); draw(); }
+  else if (state === "pause") { state = "play"; startLoop(); }
+}
+
+// ============ ĐIỀU KHIỂN ============
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (e.repeat) return;                  // giữ phím không tính là nhấn nhiều lần
+    if (state === "ready") { state = "play"; startLoop(); }
+    if (state === "play") { bird.vy = JUMP; sFlap(); }
+  } else if (e.key === "p" || e.key === "P") {
+    pauseGame();
+  } else if (e.key === "m" || e.key === "M") {
+    muted = !muted;
+  } else if (e.key === "Enter" && (state === "over" || state === "win")) {
+    resetGame();
+  }
+});
+
+// Tự động tạm dừng khi chuyển sang tab khác
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && state === "play") pauseGame();
+});
+
+// ============ LOGIC ============
+function calcLevel(s) {
+  if (s >= 40) return 4;
+  if (s >= 20) return 3;
+  if (s >= 5)  return 2;
+  return 1;
+}
+
+function tick() {
+  frame++;
+
+  bird.vy = Math.min(bird.vy + GRAVITY, MAX_FALL);
+  bird.y += bird.vy;
+
+  if (frame % SPAWN_EVERY === 0) {
+    var topH = 70 + Math.random() * (H - GAP - 140);
+    pipes.push({ x: W, topH: topH, passed: false });
+  }
+
+  // Hộp va chạm của chim (đã thu nhỏ)
+  var bx = bird.x + HIT_PAD, by = bird.y + HIT_PAD, bs = BIRD_SIZE - 2 * HIT_PAD;
+
+  for (var i = pipes.length - 1; i >= 0; i--) {
+    var p = pipes[i];
+    p.x -= SPEED;
+
+    if (!p.passed && p.x + PIPE_W < bird.x) {
+      p.passed = true;
+      score++;
+      if (onScoreChange()) return;      // true = đã thắng
+    }
+
+    var hitX = bx + bs > p.x && bx < p.x + PIPE_W;
+    var hitY = by < p.topH || by + bs > p.topH + GAP;
+    if (hitX && hitY) return gameOver();
+
+    if (p.x + PIPE_W < 0) pipes.splice(i, 1);
+  }
+
+  if (bird.y + BIRD_SIZE > H || bird.y < 0) return gameOver();
+
+  draw();
+}
+
+function onScoreChange() {
+  if (score >= WIN_SCORE) {
+    state = "win";
+    clearInterval(timer);
+    saveBest();
+    sWin();
+    draw();
+    return true;
+  }
+  var nl = calcLevel(score);
+  if (nl !== level) {
+    level = nl;
+    sLevel();
+    startLoop();                         // đổi interval theo level mới
+  } else {
+    sScore();
+  }
+  return false;
+}
+
+function gameOver() {
+  state = "over";
+  clearInterval(timer);
+  saveBest();
+  sHit();
+  draw();
+}
+
+// ============ VẼ ============
+function drawBird() {
+  // ----- CẢI TIẾN 3: chim nghiêng theo tốc độ rơi/bay -----
+  var angle = Math.max(-0.5, Math.min(1.0, bird.vy * 0.07));   // radian
+  ctx.save();
+  ctx.translate(bird.x + BIRD_SIZE / 2, bird.y + BIRD_SIZE / 2);
+  ctx.rotate(angle);
+  if (ok(birdImg)) {
+    ctx.drawImage(birdImg, -BIRD_SIZE / 2, -BIRD_SIZE / 2, BIRD_SIZE, BIRD_SIZE);
+  } else {
+    ctx.fillStyle = "#ffd700";
+    ctx.fillRect(-BIRD_SIZE / 2, -BIRD_SIZE / 2, BIRD_SIZE, BIRD_SIZE);
+    ctx.fillStyle = "#222";                                    // mắt, để thấy rõ chim đang nghiêng
+    ctx.fillRect(4, -8, 6, 6);
+  }
+  ctx.restore();
+}
+
+function overlay(title, sub) {
+  ctx.fillStyle = "rgba(0,0,0,0.6)";
+  ctx.fillRect(0, H / 2 - 70, W, 140);
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 30px Arial";
+  ctx.fillText(title, W / 2, H / 2 - 10);
+  ctx.font = "17px Arial";
+  ctx.fillText(sub, W / 2, H / 2 + 28);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  pipes.forEach(function (p) {
+    var by = p.topH + GAP;
+    if (ok(pipeImg)) {
+      ctx.drawImage(pipeImg, p.x, 0, PIPE_W, p.topH);
+      ctx.drawImage(pipeImg, p.x, by, PIPE_W, H - by);
+    } else {
+      ctx.fillStyle = "#2e8b57";
+      ctx.fillRect(p.x, 0, PIPE_W, p.topH);
+      ctx.fillRect(p.x, by, PIPE_W, H - by);
+    }
+  });
+
+  drawBird();
+
+  // Level (góc trên trái), điểm và điểm cao nhất (góc trên phải)
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 20px Arial";
+  ctx.textAlign = "left";
+  ctx.fillText("Level: " + level, 10, 28);
+  ctx.textAlign = "right";
+  ctx.fillText("Điểm: " + score, W - 10, 28);
+  ctx.font = "14px Arial";
+  ctx.fillText("Cao nhất: " + best + (muted ? "  🔇" : ""), W - 10, 48);
+
+  if (state === "ready") overlay("Sẵn sàng?", "Nhấn ↓ để bắt đầu");
+  if (state === "pause") overlay("TẠM DỪNG", "Nhấn P để tiếp tục");
+  if (state === "over")  overlay("GAME OVER", "Điểm: " + score + "  |  Cao nhất: " + best + "  |  Enter: chơi lại");
+  if (state === "win")   overlay("🎉 CHIẾN THẮNG!", "Điểm: " + score + "  |  Enter: chơi lại");
+}
+
+resetGame();
+</script>
+</body>
+</html>
