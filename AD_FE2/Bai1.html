@@ -1,34 +1,76 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Tạo responsive</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,
+
+<head>
+  <title>Tạo responsive</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,
 
 initial-scale=1.0">
-    <style>
+  <style>
+    .left,
+    .right {
+      height: 400px;
+    }
+
+    .left {
+      background: blue;
+      float: left;
+      width: 70%;
+    }
+
+    .right {
+      background: red;
+      float: right;
+      width: 30%;
+    }
+
+    @media only screen and (max-width: 768px) {
+
       .left,
       .right {
-        height: 400px;
+        width: 100%
       }
+    }
 
+    /* Nếu chiều rộng của trình duyệt từ 320px đến 480px thì ẩn class Right
+    Nếu ở chế độ máy in thì ẩn class Left */
+    @media only screen and (max-width: 480px) and (min-width: 320px) {
+      .right {
+        display: none;
+      }
+    }
+
+    @media only print {
       .left {
-        background: blue;
-        float: left;
-        width: 70%;
+        display: none;
       }
 
       .right {
-        background: red;
-        float: right;
-        width: 30%;
+        width: 100%
       }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="left"> LEFT </div>
-      <div class="right"> RIGHT </div>
-    </div>
-  </body>
+    }
+    picture{
+      width: 100%;
+      height: auto;
+    }
+    body{
+      background: gray;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="left"> LEFT </div>
+    <div class="right"> RIGHT </div>
+  </div>
+<!-- Lớn hơn 960 thì hiện thị logo UEH; 480:CTD; nhỏ hơn 480 thì hiện thị logo BIT -->
+  <picture> 
+    <source width="300px" media="(min-width:960px)" srcset="https://www.ueh.edu.vn/images/logo-header.png">
+    <source width="300px" media="(min-width:480px)" srcset="https://ctd.ueh.edu.vn/wp-content/uploads/2023/07/cropped-TV_trang_CTD.png"> 
+    <img width="300px" alt="..." src="https://ueh.edu.vn/schools/college/images/logo/bit-header-logo.png">
+  </picture>
+</body>
+
 </html>
