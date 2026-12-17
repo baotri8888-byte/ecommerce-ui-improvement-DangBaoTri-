@@ -6,8 +6,8 @@ response.writeHead(200, {"Content-Type": "text/plain"});
 response.write("Hello this is our first node.js application");
 response.end();
 });
-// Listen on port 8080 on localhost
-const port = 8080;
+// Listen on port 8081 on localhost
+const port = 8081;
 server.listen(port);
 // display a message on the terminal
 console.log("Server running at port=" + port);
