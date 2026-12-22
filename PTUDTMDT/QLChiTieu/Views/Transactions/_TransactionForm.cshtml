@@ -1,0 +1,74 @@
+@using System.Text.Json
+@model TransactionFormViewModel
+@{
+    var categoryPayload = JsonSerializer.Serialize(new
+    {
+        income = Model.IncomeCategories,
+        expense = Model.ExpenseCategories,
+        selected = Model.Category ?? string.Empty
+    });
+
+    var currentCategories = Model.Type switch
+    {
+        TransactionType.Income => Model.IncomeCategories,
+        TransactionType.Expense => Model.ExpenseCategories,
+        _ => Array.Empty<string>()
+    };
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="Title" class="form-control" maxlength="150" placeholder="Ví dụ: Tiền lương tháng, Ăn trưa..." />
+    <span asp-validation-for="Title" class="text-danger small"></span>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Amount" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Amount" class="form-control" type="number" step="0.01" min="0.01" value="@(Model.Amount?.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" placeholder="Nhập số tiền lớn hơn 0" />
+        <span asp-validation-for="Amount" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Type" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="Type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select" id="transactionTypeSelect">
+            <option value="">-- Chọn loại giao dịch --</option>
+        </select>
+        <span asp-validation-for="Type" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" class="form-select" id="categorySelect">
+            <option value="">-- Chọn danh mục --</option>
+            @foreach (var category in currentCategories)
+            {
+                <option value="@category" selected="@(string.Equals(category, Model.Category, StringComparison.OrdinalIgnoreCase))">@category</option>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Category) &&
+                 !currentCategories.Any(c => string.Equals(c, Model.Category, StringComparison.OrdinalIgnoreCase)))
+            {
+                <option value="@Model.Category" selected>@Model.Category</option>
+            }
+        </select>
+        <span asp-validation-for="Category" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="TransactionDate" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="TransactionDate" class="form-control" type="date" />
+        <span asp-validation-for="TransactionDate" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Note" class="form-label"></label>
+    <textarea asp-for="Note" class="form-control" rows="3" maxlength="500" placeholder="Ghi chú thêm (không bắt buộc)"></textarea>
+    <span asp-validation-for="Note" class="text-danger small"></span>
+</div>
+
+<script id="transaction-category-data" type="application/json">@Html.Raw(categoryPayload)</script>

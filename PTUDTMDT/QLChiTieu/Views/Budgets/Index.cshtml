@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Ngân sách";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Ngân sách</h1>
+        <p class="text-muted mb-0">Thiết lập và theo dõi hạn mức chi tiêu theo tháng.</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Về Dashboard</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body text-center py-5">
+        <h2 class="h5 mb-2">Quản lý ngân sách theo danh mục</h2>
+        <p class="text-muted mb-4">Tính năng thiết lập hạn mức chi tiêu hàng tháng đang sẵn sàng để mở rộng ở giai đoạn tiếp theo.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a asp-controller="Transactions" asp-action="Index" class="btn btn-primary">Xem giao dịch</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Xem thống kê</a>
+        </div>
+    </div>
+</div>

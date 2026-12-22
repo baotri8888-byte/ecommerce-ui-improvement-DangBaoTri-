@@ -1,0 +1,80 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QLChiTieu</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QLChiTieu.styles.css" asp-append-version="true" />
+</head>
+<body class="bg-light-subtle">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-semibold text-primary" asp-area="" asp-controller="Home" asp-action="Index">
+                    QLChiTieu
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Home" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Transactions" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Transactions" asp-action="Index">Giao dịch</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Categories" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Categories" asp-action="Index">Danh mục</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Budgets" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Budgets" asp-action="Index">Ngân sách</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Reports" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Reports" asp-action="Index">Báo cáo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Settings" ? "active fw-semibold text-primary" : "text-dark")"
+                               asp-controller="Settings" asp-action="Index">Cài đặt</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex">
+                        <a class="btn btn-primary btn-sm" asp-controller="Transactions" asp-action="Create">+ Thêm giao dịch</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-4">
+            <partial name="_AlertsPartial" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <span>&copy; @DateTime.Today.Year - QLChiTieu</span>
+            <span class="small">Quản lý thu chi cá nhân</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

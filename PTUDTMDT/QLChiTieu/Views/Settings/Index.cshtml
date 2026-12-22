@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Cài đặt";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Cài đặt</h1>
+        <p class="text-muted mb-0">Thông tin cấu hình hệ thống quản lý thu chi.</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Về Dashboard</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Ứng dụng</dt>
+            <dd class="col-sm-8">QLChiTieu — Quản lý thu chi cá nhân</dd>
+
+            <dt class="col-sm-4">Kiến trúc</dt>
+            <dd class="col-sm-8">ASP.NET Core MVC (.NET 10)</dd>
+
+            <dt class="col-sm-4">Cơ sở dữ liệu</dt>
+            <dd class="col-sm-8">Entity Framework Core + SQLite</dd>
+        </dl>
+    </div>
+</div>

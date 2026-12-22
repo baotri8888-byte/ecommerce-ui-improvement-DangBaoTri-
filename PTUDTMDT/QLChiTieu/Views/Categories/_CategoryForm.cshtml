@@ -1,0 +1,28 @@
+@model CategoryFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="Name" class="form-control" maxlength="100" placeholder="Ví dụ: Ăn uống, Lương..." />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Type" class="form-label"></label> <span class="text-danger">*</span>
+    <select asp-for="Type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select">
+        <option value="">-- Chọn loại danh mục --</option>
+    </select>
+    <span asp-validation-for="Type" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="2" maxlength="250" placeholder="Mô tả ngắn (không bắt buộc)"></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
+
+<div class="form-check form-switch mb-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>
