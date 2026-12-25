@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · 🎬 CineVault</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E" />
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_89244020115_DangBaoTri.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg cinema-navbar">
+            <div class="container">
+                <a class="navbar-brand cinema-brand" asp-area="" asp-controller="Movies" asp-action="Index" aria-label="CineVault - Phim">
+                    <span class="brand-mark" aria-hidden="true">🎬</span><span>Cine<span>Vault</span></span>
+                </a>
+                <button class="navbar-toggler cinema-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">Phim</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Genres" asp-action="Index">Thể loại</a></li>
+                        }
+                    </ul>
+                    <div class="cinema-nav-actions">
+                        @await Html.PartialAsync("_LoginPartial")
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    @if (TempData["CartMessage"] is string cartMessage)
+    {
+        <div class="cart-toast" role="status" aria-live="polite">
+            <span aria-hidden="true">✓</span>
+            <span>@cartMessage</span>
+            <a asp-area="" asp-controller="Movies" asp-action="Cart">Xem giỏ hàng</a>
+        </div>
+        <script>setTimeout(function () { var t = document.querySelector('.cart-toast'); if (t) t.classList.add('is-hiding'); }, 3500);</script>
+    }
+    <div class="container page-shell">
+        <main role="main" class="pb-4">
+            @if (Context.Request.Path.StartsWithSegments("/Identity/Account/Login", StringComparison.OrdinalIgnoreCase))
+            {
+                <aside class="demo-account-note" aria-label="Tài khoản thử nghiệm">
+                    <strong>Tài khoản admin thử nghiệm (quyền Admin)</strong>
+                    <span>Email: <code>@_89244020115_DangBaoTri.Data.SeedData.AdminEmail</code></span>
+                    <span>Mật khẩu: <code>@_89244020115_DangBaoTri.Data.SeedData.AdminPassword</code></span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="fillDemoAccount">Điền sẵn</button>
+                </aside>
+                <script>
+                    document.getElementById('fillDemoAccount').addEventListener('click', function () {
+                        var email = document.getElementById('Input_Email');
+                        var pass = document.getElementById('Input_Password');
+                        if (email) { email.value = '@_89244020115_DangBaoTri.Data.SeedData.AdminEmail'; }
+                        if (pass) { pass.value = '@_89244020115_DangBaoTri.Data.SeedData.AdminPassword'; }
+                    });
+                </script>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="cinema-footer">
+        <div class="container">
+            <p class="footer-note">Những câu chuyện hay nhất bắt đầu từ đây. ✦</p>
+            <div class="footer-credit">&copy; @DateTime.Now.Year – 89244020115 – Đặng Bảo Trí</div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

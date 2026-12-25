@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="home-hero">
+    <span class="movies-eyebrow">CINEVAULT · CỬA HÀNG PHIM TRỰC TUYẾN</span>
+    <h1>Chọn phim hay,<br />nhận ngay tại nhà.</h1>
+    <p>Kho phim được tuyển chọn theo thể loại, giá rõ ràng, đặt hàng chỉ với vài thao tác.</p>
+    <div class="home-hero-actions">
+        <a class="btn btn-primary" asp-controller="Movies" asp-action="Index">Xem kho phim</a>
+        <a class="btn btn-outline-secondary" asp-controller="Genres" asp-action="Index">Thể loại</a>
+    </div>
+</section>

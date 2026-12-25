@@ -1,0 +1,178 @@
+@model IEnumerable<_89244020115_DangBaoTri.Models.Movie>
+
+@{
+    ViewData["Title"] = "Phim";
+
+    var allGenres = ViewData["AllGenres"] as List<_89244020115_DangBaoTri.Models.Genre> ?? new List<_89244020115_DangBaoTri.Models.Genre>();
+    var countries = ViewData["FilterCountries"] as List<string> ?? new List<string>();
+    var years = ViewData["FilterYears"] as List<int> ?? new List<int>();
+    var fQ = ViewData["FilterQ"] as string;
+    var fGenre = ViewData["FilterGenre"] as int?;
+    var fCountry = ViewData["FilterCountry"] as string;
+    var fYear = ViewData["FilterYear"] as int?;
+    var fSort = ViewData["FilterSort"] as string;
+    var hasFilter = !string.IsNullOrWhiteSpace(fQ) || fGenre.HasValue || !string.IsNullOrWhiteSpace(fCountry) || fYear.HasValue;
+    var totalMovies = Model?.Count() ?? 0;
+    var isAdmin = User.IsInRole("Admin");
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<section class="movies-page">
+    <div class="movies-heading">
+        <div>
+            <span class="movies-eyebrow">CINEVAULT · KHO PHIM</span>
+            <h2>89244020115 - Đặng Bảo Trí</h2>
+            <p>Khám phá những bộ phim đáng xem tiếp theo của bạn.</p>
+        </div>
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-primary movies-create">＋ Thêm phim mới</a>
+        }
+    </div>
+
+    <form method="get" asp-action="Index" class="movie-filter" role="search" aria-label="Bộ lọc phim">
+        <div class="filter-search">
+            <label for="filterQ" class="visually-hidden">Tên phim</label>
+            <input id="filterQ" name="q" value="@fQ" class="form-control" placeholder="Tìm theo tên phim..." />
+        </div>
+        <div>
+            <label for="filterGenre" class="visually-hidden">Thể loại</label>
+            <select id="filterGenre" name="genreId" class="form-select">
+                <option value="">Thể loại</option>
+                @foreach (var g in allGenres)
+                {
+                    <option value="@g.ID" selected="@(fGenre == g.ID)">@g.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="filterCountry" class="visually-hidden">Quốc gia</label>
+            <select id="filterCountry" name="country" class="form-select">
+                <option value="">Quốc gia</option>
+                @foreach (var c in countries)
+                {
+                    <option value="@c" selected="@(fCountry == c)">@c</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="filterYear" class="visually-hidden">Năm</label>
+            <select id="filterYear" name="year" class="form-select">
+                <option value="">Năm</option>
+                @foreach (var y in years)
+                {
+                    <option value="@y" selected="@(fYear == y)">@y</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="filterSort" class="visually-hidden">Sắp xếp</label>
+            <select id="filterSort" name="sort" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(fSort))">Mới thêm</option>
+                <option value="price_asc" selected="@(fSort == "price_asc")">Giá tăng dần</option>
+                <option value="price_desc" selected="@(fSort == "price_desc")">Giá giảm dần</option>
+                <option value="rated" selected="@(fSort == "rated")">Xếp hạng cao</option>
+                <option value="title" selected="@(fSort == "title")">Tên A → Z</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Lọc phim</button>
+            @if (hasFilter || !string.IsNullOrEmpty(fSort))
+            {
+                <a asp-action="Index" class="filter-clear">Xóa lọc</a>
+            }
+        </div>
+    </form>
+
+    @if (totalMovies > 0 || hasFilter)
+    {
+        <p class="filter-result">Có <strong>@totalMovies</strong> phim@(hasFilter ? " phù hợp với bộ lọc" : "")</p>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        if (hasFilter)
+        {
+            <div class="movies-empty">
+                <div class="empty-icon" aria-hidden="true">🔎</div>
+                <h3>Không tìm thấy phim phù hợp</h3>
+                <p>Thử đổi từ khóa hoặc bỏ bớt điều kiện lọc.</p>
+                <a asp-action="Index" class="btn btn-primary">Xóa bộ lọc</a>
+            </div>
+        }
+        else
+        {
+            <div class="movies-empty">
+                <div class="empty-icon" aria-hidden="true">🎞️</div>
+                <h3>Kho phim đang chờ bộ phim đầu tiên</h3>
+                <p>Thêm phim mới để bắt đầu xây dựng bộ sưu tập của bạn.</p>
+                @if (isAdmin)
+                {
+                    <a asp-action="Create" class="btn btn-primary">Thêm phim mới</a>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="movie-grid">
+            @foreach (var item in Model)
+            {
+                var rating = (int)Math.Round(item.Rated);
+                var genreNames = new List<string>();
+                if (item.GenreObj != null) { genreNames.Add(item.GenreObj.Name); }
+                genreNames.AddRange(item.MovieGenres.Where(mg => mg.Genre != null).Select(mg => mg.Genre.Name));
+                if (genreNames.Count == 0) { genreNames.Add("Chưa phân loại"); }
+                <article class="movie-card">
+                    <div class="movie-poster-wrap">
+                        <img class="movie-poster" src="@(string.IsNullOrWhiteSpace(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath)" alt="Poster phim @item.Title" loading="lazy" />
+                        <div class="movie-genres">
+                            @foreach (var genreName in genreNames)
+                            {
+                                <span class="movie-genre">@genreName</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="movie-card-body">
+                        <div class="movie-title-row">
+                            <h3 class="movie-title" title="@item.Title">@item.Title</h3>
+                            <span class="movie-rating" aria-label="Xếp hạng @item.Rated trên 5">
+                                @for (var star = 1; star <= 5; star++)
+                                {
+                                    <span class="@(star <= rating ? "star-filled" : "star-empty")" aria-hidden="true">★</span>
+                                }
+                            </span>
+                        </div>
+                        <p class="movie-summary">@(string.IsNullOrWhiteSpace(item.Summary) ? "Chưa có phần giới thiệu cho bộ phim này." : item.Summary)</p>
+                        <div class="movie-meta"><span>Khởi chiếu</span><time datetime="@item.ReleaseDate.ToString("yyyy-MM-dd")">@item.ReleaseDate.ToString("dd/MM/yyyy")</time></div>
+                        <div class="movie-buy-row">
+                            <span class="movie-price">@item.Price.ToString("N0")<small>đ</small></span>
+                        </div>
+                        <div class="movie-buy-actions">
+                            <form asp-action="QuickAdd" method="post" class="movie-add-form">
+                                <input type="hidden" name="id" value="@item.ID" />
+                                <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                <button type="submit" class="btn movie-add">＋ Thêm vào giỏ</button>
+                            </form>
+                            <a class="btn btn-primary movie-buy" asp-action="AddToCart" asp-route-id="@item.ID">Mua ngay</a>
+                        </div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <div class="movie-management" aria-label="Quản lý phim">
+                                @if (isAdmin)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                                @if (isAdmin)
+                                {
+                                    <a class="movie-delete" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

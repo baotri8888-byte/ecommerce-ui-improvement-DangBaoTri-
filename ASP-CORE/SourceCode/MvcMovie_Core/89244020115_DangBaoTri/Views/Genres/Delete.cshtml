@@ -1,0 +1,30 @@
+@model _89244020115_DangBaoTri.Models.Genre
+
+@{
+    ViewData["Title"] = "Xóa thể loại";
+}
+
+<section class="movie-form-page genre-form-page">
+    <div class="form-page-heading">
+        <span class="movies-eyebrow">CINEVAULT · DANH MỤC</span>
+        <h1>Xóa thể loại</h1>
+        <p>Kiểm tra thông tin trước khi xác nhận.</p>
+    </div>
+    <div class="movie-detail-card genre-detail-card">
+        <div class="genre-detail-mark delete-mark" aria-hidden="true">!</div>
+        <div class="detail-content">
+            <div class="delete-warning"><span aria-hidden="true">!</span><div><strong>Bạn sắp xóa thể loại này</strong><small>Hãy chắc chắn trước khi tiếp tục.</small></div></div>
+            <span class="genre-id-badge">ID #@Model.ID</span>
+            <h2>@Html.DisplayFor(model => model.Name)</h2>
+            <dl class="movie-detail-list">
+                <div><dt>@Html.DisplayNameFor(model => model.ID)</dt><dd>@Html.DisplayFor(model => model.ID)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Name)</dt><dd>@Html.DisplayFor(model => model.Name)</dd></div>
+            </dl>
+            <form asp-action="Delete" class="movie-form-actions detail-actions">
+                <input type="hidden" asp-for="ID" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+                <button type="submit" class="btn btn-danger">Xóa thể loại</button>
+            </form>
+        </div>
+    </div>
+</section>

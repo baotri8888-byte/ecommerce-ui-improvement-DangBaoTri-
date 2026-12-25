@@ -1,0 +1,57 @@
+@model IEnumerable<_89244020115_DangBaoTri.Models.Genre>
+
+@{
+    ViewData["Title"] = "Thể loại phim";
+}
+
+<section class="genre-page">
+    <div class="genre-page-heading">
+        <div>
+            <span class="movies-eyebrow">CINEVAULT · DANH MỤC</span>
+            <h1>Thể loại phim</h1>
+            <p>Quản lý danh mục và mã ID thể loại dùng trong kho phim.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">＋ Thêm thể loại</a>
+    </div>
+    @if (Model == null || !Model.Any())
+    {
+        <div class="movies-empty">
+            <div class="empty-icon" aria-hidden="true">🏷️</div>
+            <h3>Chưa có thể loại nào</h3>
+            <p>Tạo thể loại đầu tiên để sắp xếp bộ sưu tập phim.</p>
+            <a asp-action="Create" class="btn btn-primary">Thêm thể loại</a>
+        </div>
+    }
+    else
+    {
+        <div class="genre-table-card">
+            <div class="table-responsive">
+                <table class="table genre-table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="genre-id-column">ID</th>
+                            <th scope="col">Tên thể loại</th>
+                            <th scope="col" class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><span class="genre-id-badge">#@item.ID</span></td>
+                            <td><span class="genre-name-cell">@Html.DisplayFor(modelItem => item.Name)</span></td>
+                            <td>
+                                <div class="genre-row-actions">
+                                    <a class="genre-action-edit" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                    <a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                                    <a class="genre-action-delete" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>

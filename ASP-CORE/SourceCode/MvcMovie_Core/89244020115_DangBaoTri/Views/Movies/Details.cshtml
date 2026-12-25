@@ -1,0 +1,46 @@
+@model _89244020115_DangBaoTri.Models.Movie
+
+@{
+    ViewData["Title"] = "Chi tiết phim";
+    var picture = string.IsNullOrWhiteSpace(Model.PicturePath) ? "/images/no-image.jpg" : Model.PicturePath;
+    var genreNames = new List<string>();
+    if (Model.GenreObj != null) { genreNames.Add(Model.GenreObj.Name); }
+    genreNames.AddRange(Model.MovieGenres.Where(mg => mg.Genre != null).Select(mg => mg.Genre.Name));
+    if (genreNames.Count == 0) { genreNames.Add("Chưa phân loại"); }
+}
+
+<section class="movie-form-page">
+    <div class="form-page-heading">
+        <span class="movies-eyebrow">CINEVAULT · THÔNG TIN PHIM</span>
+        <h1>Chi tiết phim</h1>
+        <p>Thông tin trong bộ sưu tập của bạn.</p>
+    </div>
+    <div class="movie-detail-card">
+        <div class="detail-poster"><img src="@picture" alt="Poster phim @Model.Title" /></div>
+        <div class="detail-content">
+            <div class="detail-genres">
+                @foreach (var genreName in genreNames)
+                {
+                    <span class="detail-genre">@genreName</span>
+                }
+            </div>
+            <h2>@Html.DisplayFor(model => model.Title)</h2>
+            <div class="detail-rating"><span aria-hidden="true">★</span> @Html.DisplayFor(model => model.Rated) / 5</div>
+            <p class="detail-summary">@Html.DisplayFor(model => model.Summary)</p>
+            <dl class="movie-detail-list">
+                <div><dt>@Html.DisplayNameFor(model => model.ReleaseDate)</dt><dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Country)</dt><dd>@(string.IsNullOrWhiteSpace(Model.Country) ? "Chưa cập nhật" : Model.Country)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Genre)</dt><dd>@Html.DisplayFor(model => model.Genre)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.GenreObj)</dt><dd>@Html.DisplayFor(model => model.GenreObj.Name)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Price)</dt><dd class="detail-price">@Model.Price.ToString("N0")đ</dd></div>
+            </dl>
+            <div class="movie-form-actions detail-actions">
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model?.ID" class="btn btn-primary">Chỉnh sửa</a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

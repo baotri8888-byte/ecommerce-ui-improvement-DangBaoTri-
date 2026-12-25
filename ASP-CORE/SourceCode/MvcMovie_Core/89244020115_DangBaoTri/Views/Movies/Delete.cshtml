@@ -1,0 +1,35 @@
+@model _89244020115_DangBaoTri.Models.Movie
+
+@{
+    ViewData["Title"] = "Xóa phim";
+    var picture = string.IsNullOrWhiteSpace(Model.PicturePath) ? "/images/no-image.jpg" : Model.PicturePath;
+}
+
+<section class="movie-form-page">
+    <div class="form-page-heading">
+        <span class="movies-eyebrow">CINEVAULT · QUẢN LÝ KHO PHIM</span>
+        <h1>Xóa phim</h1>
+        <p>Xác nhận trước khi xóa phim khỏi bộ sưu tập.</p>
+    </div>
+    <div class="movie-detail-card delete-confirm-card">
+        <div class="detail-poster"><img src="@picture" alt="Poster phim @Model.Title" /></div>
+        <div class="detail-content">
+            <div class="delete-warning"><span aria-hidden="true">!</span><div><strong>Bạn sắp xóa phim này</strong><small>Thao tác này không thể hoàn tác.</small></div></div>
+            <span class="detail-genre">@(Model.GenreObj?.Name ?? "Chưa phân loại")</span>
+            <h2>@Html.DisplayFor(model => model.Title)</h2>
+            <p class="detail-summary">@Html.DisplayFor(model => model.Summary)</p>
+            <dl class="movie-detail-list">
+                <div><dt>@Html.DisplayNameFor(model => model.ReleaseDate)</dt><dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Genre)</dt><dd>@Html.DisplayFor(model => model.Genre)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.GenreObj)</dt><dd>@Html.DisplayFor(model => model.GenreObj.Name)</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Price)</dt><dd class="detail-price">@Model.Price.ToString("N0")đ</dd></div>
+                <div><dt>@Html.DisplayNameFor(model => model.Rated)</dt><dd>★ @Html.DisplayFor(model => model.Rated) / 5</dd></div>
+            </dl>
+            <form asp-action="Delete" class="movie-form-actions detail-actions">
+                <input type="hidden" asp-for="ID" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+                <button type="submit" class="btn btn-danger">Xóa phim</button>
+            </form>
+        </div>
+    </div>
+</section>

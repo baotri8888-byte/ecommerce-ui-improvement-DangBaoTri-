@@ -1,0 +1,131 @@
+@model _89244020115_DangBaoTri.Models.Movie
+
+@{
+    ViewData["Title"] = "Thêm phim mới";
+
+    var allGenres = ViewData["AllGenres"] as List<_89244020115_DangBaoTri.Models.Genre> ?? new List<_89244020115_DangBaoTri.Models.Genre>();
+    var selectedGenres = ViewData["SelectedGenreIds"] as List<int> ?? new List<int>();
+}
+
+<section class="movie-form-page">
+    <div class="form-page-heading">
+        <span class="movies-eyebrow">CINEVAULT · QUẢN LÝ KHO PHIM</span>
+        <h1>Thêm phim mới</h1>
+        <p>Điền thông tin để đưa phim vào bộ sưu tập.</p>
+    </div>
+    <div class="movie-form-card">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="validation-panel"></div>
+            <div class="movie-form-layout">
+                <div class="movie-form-fields">
+                    <div class="form-group mb-3">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Nhập tên phim" />
+                        <span asp-validation-for="Title" class="field-validation"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="Summary" class="form-label"></label>
+                        <textarea asp-for="Summary" class="form-control movie-summary-input" rows="4" placeholder="Giới thiệu ngắn về phim"></textarea>
+                        <span asp-validation-for="Summary" class="field-validation"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="ReleaseDate" class="form-label"></label>
+                            <input asp-for="ReleaseDate" class="form-control" />
+                            <span asp-validation-for="ReleaseDate" class="field-validation"></span>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="Price" class="form-label"></label>
+                            <input asp-for="Price" class="form-control" />
+                            <span asp-validation-for="Price" class="field-validation"></span>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="Genre" class="form-label">Thể loại (ID)</label>
+                            <input asp-for="Genre" class="form-control genre-id-input" inputmode="numeric" placeholder="Chọn thể loại bên cạnh" readonly />
+                            <span asp-validation-for="Genre" class="field-validation"></span>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="GenreID" class="form-label">Thể loại</label>
+                            <select asp-for="GenreID" class="form-select genre-select" asp-items="ViewBag.GenreID">
+                                <option value="">Chọn thể loại</option>
+                            </select>
+                            <span asp-validation-for="GenreID" class="field-validation"></span>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="Rated" class="form-label"></label>
+                            <input asp-for="Rated" class="form-control" min="1" max="5" step="0.1" />
+                            <span asp-validation-for="Rated" class="field-validation"></span>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label asp-for="Country" class="form-label"></label>
+                            <select asp-for="Country" class="form-select" asp-items="ViewBag.Countries">
+                                <option value="">Chọn quốc gia</option>
+                            </select>
+                            <span asp-validation-for="Country" class="field-validation"></span>
+                        </div>
+                        <div class="col-12 form-group">
+                            <label class="form-label">Thể loại khác <span class="form-hint">(chọn thêm nếu phim thuộc nhiều thể loại)</span></label>
+                            <div class="genre-check-list">
+                                @foreach (var g in allGenres)
+                                {
+                                    <label class="genre-check">
+                                        <input type="checkbox" name="extraGenreIds" value="@g.ID" checked="@(selectedGenres.Contains(g.ID))" />
+                                        <span>@g.Name</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mt-3">
+                        <label asp-for="PictureUpload" class="form-label"></label>
+                        <input asp-for="PictureUpload" type="file" class="form-control movie-picture-input" accept="image/*" />
+                        <span asp-validation-for="PictureUpload" class="field-validation"></span>
+                    </div>
+                </div>
+                <aside class="picture-preview-panel">
+                    <span class="preview-caption">XEM TRƯỚC POSTER</span>
+                    <div class="picture-preview-frame">
+                        <img id="picturePreview" src="/images/no-image.jpg" alt="Xem trước poster phim" />
+                        <span id="picturePreviewPlaceholder">🎞️<small>Chọn ảnh để xem trước</small></span>
+                    </div>
+                    <p>Ảnh poster sẽ được hiển thị trong thẻ phim.</p>
+                </aside>
+            </div>
+            <div class="movie-form-actions">
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                <button type="submit" class="btn btn-primary">Lưu phim</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const fileInput = document.getElementById('@Html.IdFor(model => model.PictureUpload)');
+            const preview = document.getElementById('picturePreview');
+            const placeholder = document.getElementById('picturePreviewPlaceholder');
+            const genreSelect = document.getElementById('@Html.IdFor(model => model.GenreID)');
+            const genreInput = document.getElementById('@Html.IdFor(model => model.Genre)');
+            fileInput?.addEventListener('change', () => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = event => { preview.src = event.target.result; preview.classList.add('is-visible'); placeholder.hidden = true; };
+                reader.readAsDataURL(file);
+            });
+            const syncGenre = () => {
+                genreInput.value = genreSelect.value || '';
+                // Thể loại chính không cần chọn lại trong "Thể loại khác"
+                document.querySelectorAll('input[name="extraGenreIds"]').forEach(box => {
+                    const isPrimary = box.value === genreSelect.value;
+                    if (isPrimary) box.checked = false;
+                    box.disabled = isPrimary;
+                });
+            };
+            genreSelect?.addEventListener('change', syncGenre);
+            syncGenre();
+        })();
+    </script>
+}

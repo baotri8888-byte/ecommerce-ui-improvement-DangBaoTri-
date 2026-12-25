@@ -1,0 +1,79 @@
+@using _89244020115_DangBaoTri.Extension
+@model _89244020115_DangBaoTri.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+    var hoaDon = Context.Session.Get<_89244020115_DangBaoTri.Models.HoaDon>("HoaDon");
+}
+
+<section class="checkout-page">
+    <div class="form-page-heading">
+        <span class="movies-eyebrow">CINEVAULT · HOÀN TẤT ĐƠN HÀNG</span>
+        <h1>Thông tin giao hàng</h1>
+        <p>Nhập thông tin nhận phim để hoàn tất đơn hàng của bạn.</p>
+    </div>
+    <div class="checkout-layout">
+        <div class="movie-form-card checkout-form-card">
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="All" class="validation-panel"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="Name" class="field-validation"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="field-validation"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" autocomplete="street-address" />
+                    <span asp-validation-for="Address" class="field-validation"></span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="Mobile" class="form-label"></label>
+                        <input asp-for="Mobile" class="form-control" autocomplete="tel" />
+                        <span asp-validation-for="Mobile" class="field-validation"></span>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="ReleaseDate" class="form-label"></label>
+                        <input asp-for="ReleaseDate" type="date" class="form-control" />
+                        <span asp-validation-for="ReleaseDate" class="field-validation"></span>
+                    </div>
+                </div>
+                <div class="checkout-submit-row">
+                    <a asp-action="Index" class="checkout-back-link">Tiếp tục mua sắm</a>
+                    <button type="submit" class="btn btn-primary">Hoàn thành đơn hàng</button>
+                </div>
+            </form>
+        </div>
+        <aside class="checkout-order-card">
+            <div class="checkout-order-heading"><span aria-hidden="true">🛍️</span><h2>Tóm tắt đơn hàng</h2></div>
+            @if (hoaDon?.ChiTietHoaDons?.Any() == true)
+            {
+                <div class="checkout-order-items">
+                    @foreach (var line in hoaDon.ChiTietHoaDons)
+                    {
+                        <div class="checkout-order-item">
+                            <span class="checkout-order-quantity">@line.SoLuong×</span>
+                            <span class="checkout-order-title">@line.MovieObj?.Title</span>
+                            <strong>@((line.SoLuong * (line.MovieObj?.Price ?? 0m)).ToString("N0"))đ</strong>
+                        </div>
+                    }
+                </div>
+                <div class="checkout-order-total"><span>Tổng cộng</span><strong>@hoaDon.TongTien.ToString("N0")đ</strong></div>
+            }
+            else
+            {
+                <p class="checkout-order-empty">Chưa có sản phẩm trong giỏ hàng.</p>
+            }
+            <p class="checkout-order-note">✦ Cảm ơn bạn đã chọn CineVault.</p>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

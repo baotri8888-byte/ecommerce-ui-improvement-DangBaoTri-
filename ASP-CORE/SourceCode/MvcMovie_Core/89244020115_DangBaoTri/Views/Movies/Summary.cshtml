@@ -1,0 +1,16 @@
+@model _89244020115_DangBaoTri.Models.HoaDon
+
+@{
+    var itemCount = Model.ChiTietHoaDons.Sum(x => x.SoLuong);
+}
+
+<div class="navbar-text cinema-cart" aria-label="Tóm tắt giỏ hàng">
+    <a class="cart-link" asp-controller="Movies" asp-action="Cart" title="Xem giỏ hàng">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-copy"><span class="cart-label">Giỏ hàng</span><span class="cart-details">@itemCount phim <span aria-hidden="true">·</span> @Model.TongTien.ToString("N0") ₫</span></span>
+    </a>
+    @if (itemCount > 0)
+    {
+        <a class="btn btn-primary btn-sm cart-checkout" asp-controller="Movies" asp-action="Checkout">Thanh toán</a>
+    }
+</div>

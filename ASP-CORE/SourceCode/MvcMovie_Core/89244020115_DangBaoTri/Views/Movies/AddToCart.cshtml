@@ -1,0 +1,90 @@
+@model _89244020115_DangBaoTri.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var hasItems = Model?.ChiTietHoaDons?.Any() == true;
+}
+
+<section class="cart-page">
+    <div class="cart-page-heading">
+        <div>
+            <span class="movies-eyebrow">CINEVAULT · ĐƠN HÀNG CỦA BẠN</span>
+            <h1>Giỏ hàng</h1>
+            <p>Kiểm tra phim và số lượng trước khi thanh toán.</p>
+        </div>
+        @if (hasItems)
+        {
+            <span class="cart-count-pill">@Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm</span>
+        }
+    </div>
+
+    @if (!hasItems)
+    {
+        <div class="movies-empty cart-empty">
+            <div class="empty-icon" aria-hidden="true">🛒</div>
+            <h3>Giỏ hàng của bạn đang trống</h3>
+            <p>Khám phá kho phim và chọn những bộ phim bạn muốn xem.</p>
+            <a class="btn btn-primary" asp-action="Index">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+            <div class="cart-table-card">
+                <div class="table-responsive">
+                    <table id="cartTable" class="table cart-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Phim</th>
+                                <th scope="col" class="text-end">Đơn giá</th>
+                                <th scope="col" class="text-center">Số lượng</th>
+                                <th scope="col" class="text-end">Thành tiền</th>
+                                <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+                            {
+                                var movie = hoaDonChiTiet.MovieObj;
+                                var picture = string.IsNullOrWhiteSpace(movie?.PicturePath) ? "/images/no-image.jpg" : movie.PicturePath;
+                                <tr>
+                                    <td>
+                                        <div class="cart-movie-cell">
+                                            <img src="@picture" alt="Poster @movie?.Title" loading="lazy" />
+                                            <div><strong>@movie?.Title</strong><small>@(movie?.GenreObj?.Name ?? "Phim")</small></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end cart-unit-price">@movie?.Price.ToString("N0")đ</td>
+                                    <td>
+                                        <div class="cart-quantity" aria-label="Số lượng @movie?.Title">
+                                            <a class="quantity-button" asp-action="DecreaseQuantity" asp-route-maMovie="@hoaDonChiTiet.MaMovie" aria-label="Giảm số lượng">−</a>
+                                            <span>@hoaDonChiTiet.SoLuong</span>
+                                            <a class="quantity-button" asp-action="IncreaseQuantity" asp-route-maMovie="@hoaDonChiTiet.MaMovie" aria-label="Tăng số lượng">+</a>
+                                        </div>
+                                    </td>
+                                    <td class="text-end cart-line-total">@((hoaDonChiTiet.SoLuong * movie.Price).ToString("N0"))đ</td>
+                                    <td class="text-end"><a class="cart-remove" asp-action="RemoveFromCart" asp-route-maMovies="@hoaDonChiTiet.MaMovie">Xóa</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <aside class="cart-summary-card">
+                <h2>Tổng đơn hàng</h2>
+                <div class="cart-summary-line"><span>Tạm tính</span><strong>@Model.TongTien.ToString("N0")đ</strong></div>
+                <div class="cart-summary-total"><span>Total</span><strong>@Model.TongTien.ToString("N0")đ</strong></div>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a class="btn btn-primary cart-checkout-button" asp-action="Checkout">Checkout now <span aria-hidden="true">→</span></a>
+                }
+                else
+                {
+                    <a class="btn btn-primary cart-checkout-button" asp-action="Checkout">Đăng nhập để thanh toán <span aria-hidden="true">→</span></a>
+                    <p class="cart-login-note">Bạn có thể thêm phim vào giỏ khi chưa đăng nhập, nhưng cần đăng nhập để thanh toán.</p>
+                }
+                <a class="cart-continue-link" asp-action="Index">← Continue shopping</a>
+            </aside>
+        </div>
+    }
+</section>
